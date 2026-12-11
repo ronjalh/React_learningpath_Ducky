@@ -1,0 +1,60 @@
+/* økt */
+.okt{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column}
+.okt-in{max-width:560px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;padding:0 14px}
+.okt-topp{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0;z-index:2}
+.fremdrift{flex:1;height:14px;border-radius:9px;background:var(--linje);overflow:hidden;border:2px solid var(--strek)}
+.fremdrift i{display:block;height:100%;background:var(--react);transition:width .3s}
+.okt-kropp{flex:1;display:grid;align-content:start;gap:14px;padding:6px 0 18px}
+.okt-bunn{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.tilbake{position:sticky;bottom:0}
+.spm{font-size:20px;font-weight:900;line-height:1.3}
+.merke{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:900;padding:4px 10px;border-radius:999px;background:var(--kort2);border:2px solid var(--linje);width:fit-content}
+
+.valg{display:grid;gap:10px}
+.valg button{display:flex;align-items:center;gap:12px;text-align:start;min-height:56px;padding:10px 14px;border-radius:16px;border:2.5px solid var(--linje);background:var(--kort);font-weight:800;box-shadow:0 3px 0 var(--linje)}
+.valg button .n{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;border:2px solid var(--linje);font-size:14px}
+.valg button[aria-pressed=true]{border-color:var(--strek);background:var(--aksent-s);box-shadow:var(--skygge)}
+.valg button.rett{border-color:var(--ok);background:var(--ok-s)}
+.valg button.gal{border-color:var(--feil);background:var(--feil-s)}
+.valg .mono{font:500 15px "JetBrains Mono",ui-monospace,monospace}
+.skjerm{flex:1;display:grid;border-radius:10px;background:light-dark(#FFFFFF,#F4F0F7);color:#222;padding:8px 10px;border:2px solid #D9D0E0;white-space:pre-line;font:600 15px system-ui,sans-serif}
+
+.tilbakemelding{border-radius:18px;padding:14px;border:2.5px solid;display:grid;gap:8px}
+.tilbakemelding.rett{background:var(--ok-s);border-color:var(--ok)}
+.tilbakemelding.gal{background:var(--feil-s);border-color:var(--feil)}
+.tilbakemelding .hode{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px}
+.tilbakemelding.rett .hode{color:var(--ok)}.tilbakemelding.gal .hode{color:var(--feil)}
+.tilbakemelding .hode .tegn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--bg);font-size:18px}
+.tilbakemelding.rett .tegn{background:var(--ok)}.tilbakemelding.gal .tegn{background:var(--feil)}
+
+/* fyll inn / dra */
+.hull{display:inline-block;min-width:4.5ch;padding:0 6px;border-radius:6px;border:2px dashed var(--a11y);background:light-dark(#F3EEFF,#2D2840);color:inherit;font:inherit;cursor:pointer;line-height:1.4}
+.hull.aktiv{border-style:solid;border-color:var(--html)}
+.hull.fylt{border-style:solid}
+.hull.rett{border-color:var(--ok);background:var(--ok-s)}.hull.gal{border-color:var(--feil);background:var(--feil-s)}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.brikke{min-height:44px;padding:8px 12px;border-radius:12px;border:2.5px solid var(--strek);background:var(--kort);font:500 15px "JetBrains Mono",ui-monospace,monospace;box-shadow:var(--skygge);touch-action:none;text-align:start;white-space:pre-wrap}
+.brikke.brukt{opacity:.3;box-shadow:none}
+.brikke.drar{opacity:.9;box-shadow:0 8px 18px rgba(0,0,0,.25);z-index:30}
+.sone{min-height:120px;border:2.5px dashed var(--a11y);border-radius:16px;padding:10px;display:grid;gap:8px;align-content:start;background:light-dark(#FBF8FF,#241D31)}
+.sone.over{border-color:var(--html);background:var(--html-s)}
+.sone .tom{color:var(--dempet);font-size:14px;text-align:center;padding:24px 8px}
+.sone .rad{display:flex;gap:6px;align-items:center}
+.sone .rad .brikke{flex:1}
+.sone .rad .mini{width:40px;height:44px;border-radius:10px;border:2px solid var(--linje);background:var(--kort);display:grid;place-items:center}
+.sone .rad.rett .brikke{border-color:var(--ok);background:var(--ok-s)}.sone .rad.gal .brikke{border-color:var(--feil);background:var(--feil-s)}
+
+textarea{width:100%;min-height:140px;border-radius:16px;border:2.5px solid var(--strek);background:var(--kort);padding:12px;font-size:16px;font-weight:600;resize:vertical}
+.sjekkliste{display:grid;gap:8px}
+.sjekkliste label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:2px solid var(--linje);background:var(--kort);font-weight:700;min-height:44px}
+.sjekkliste input{width:22px;height:22px;margin-top:2px;accent-color:var(--react);flex:none}
+
+/* sammendrag og kister */
+.sum-tall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.sum-tall div{background:var(--kort);border:2px solid var(--linje);border-radius:16px;padding:10px 4px;font-weight:900;font-size:22px}
+.sum-tall small{display:block;font-size:12.5px;color:var(--dempet);font-weight:800}
+
+.kiste-vis{display:grid;justify-items:center;gap:10px;text-align:center}
+.kiste-vis>img{width:200px;height:180px}
+.kiste-vis>img.hopp{animation:hopp .6s ease}
+@keyframes hopp{30%{transform:scale(1.12) rotate(-4deg)}60%{transform:scale(.96) rotate(3deg)}}

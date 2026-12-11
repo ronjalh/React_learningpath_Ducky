@@ -1,0 +1,22 @@
+{
+  "_info": "Varer i butikken. kategori 'antrekk' tas på Ducky (ett om gangen). 'dekor' er til andedammen (kommer senere) og lagres som eid. 'nytte' brukes opp. Pris i brødsmuler. kunEvent = kan ikke kjøpes, bare vinnes.",
+  "kategorier": [
+    { "id": "antrekk", "navn": "Antrekk", "ikon": "antrekk" },
+    { "id": "dekor", "navn": "Til dammen", "ikon": "dekor-lilje", "notis": "Andedammen kommer snart. Det du kjøper nå, venter på deg der." },
+    { "id": "nytte", "navn": "Nyttig", "ikon": "pute" }
+  ],
+  "varer": [
+    { "id": "sloyfe", "kategori": "antrekk", "navn": "Rosa sløyfe", "pris": 30, "bilde": "assets/ducky/antrekk/sloyfe.svg", "tekst": "Duckys store drøm. Hen kommer til å snakke om den for alltid." },
+    { "id": "lue", "kategori": "antrekk", "navn": "Lilla lue", "pris": 60, "bilde": "assets/ducky/antrekk/lue.svg", "tekst": "Varm og myk, perfekt til kodekvelder." },
+    { "id": "skjerf", "kategori": "antrekk", "navn": "Turkis skjerf", "pris": 60, "bilde": "assets/ducky/antrekk/skjerf.svg", "tekst": "I React-turkis, selvfølgelig." },
+    { "id": "solbriller", "kategori": "antrekk", "navn": "Solbriller", "pris": 90, "bilde": "assets/ducky/antrekk/solbriller.svg", "tekst": "For når koden din er for lys til å se rett på." },
+    { "id": "nisselue", "kategori": "antrekk", "navn": "Nisselue", "pris": 40, "bilde": "assets/ducky/antrekk/nisselue.svg", "tekst": "Sesongvare i desember.", "sesong": "jul" },
+    { "id": "julegenser", "kategori": "antrekk", "navn": "Julegenser", "pris": 0, "bilde": "assets/events/jul/antrekk-julegenser.svg", "tekst": "Vinnes ved å sette stjerna på juletreet.", "kunEvent": "jul" },
+    { "id": "siv", "kategori": "dekor", "navn": "Siv", "pris": 20, "ikon": "dekor-siv", "tekst": "Litt grønt rundt dammen." },
+    { "id": "lilje", "kategori": "dekor", "navn": "Vannlilje", "pris": 35, "ikon": "dekor-lilje", "tekst": "En rosa lilje å flyte ved." },
+    { "id": "stein", "kategori": "dekor", "navn": "Solstein", "pris": 25, "ikon": "dekor-stein", "tekst": "Ducky soler seg her etter lange økter." },
+    { "id": "bat", "kategori": "dekor", "navn": "Liten båt", "pris": 80, "ikon": "dekor-bat", "tekst": "For seiling mellom komponentene." },
+    { "id": "lykt", "kategori": "dekor", "navn": "Lykt", "pris": 50, "ikon": "dekor-lykt", "tekst": "Lys til kveldsøktene." },
+    { "id": "pute", "kategori": "nytte", "navn": "Streak-pute", "pris": 40, "ikon": "pute", "tekst": "Redder streaken én dag du ikke rakk en økt. Brukes automatisk.", "forbruk": true }
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "id": "js-dom",
+  "navn": "DOM og events",
+  "farge": "js",
+  "ikon": "🖱️",
+  "kort": [
+    {
+      "id": "dom-k1",
+      "tittel": "DOM-en er et slektstre",
+      "ikon": "🌳",
+      "metafor": "HTML-en er tegningen av huset. Når nettleseren leser den, bygger den et slektstre av objekter: body er forelder til h1 og button, som er søsken. Det treet kaller vi DOM-en, og JavaScript kan klatre i det.",
+      "kode": "<body>\n  <h1 id=\"tittel\">Hei</h1>\n  <button class=\"knapp\">Kvakk</button>\n</body>",
+      "hl": [
+        2,
+        3
+      ],
+      "regel": "DOM betyr Document Object Model. Hver tagg blir et objekt JavaScript kan lese og endre. Inngangen til treet heter document.",
+      "huskeregel": "HTML er tegningen, DOM-en er huset JavaScript kan pusse opp."
+    },
+    {
+      "id": "dom-k2",
+      "tittel": "querySelector: finn elementet",
+      "ikon": "🔍",
+      "metafor": "Du bruker de samme velgerne som i CSS. Kan du style det, kan du finne det.",
+      "kode": "const tittel = document.querySelector(\"#tittel\");\nconst knapp = document.querySelector(\".knapp\");\nconst avsnitt = document.querySelectorAll(\"p\");",
+      "hl": [
+        1,
+        2,
+        3
+      ],
+      "regel": "querySelector tar en CSS-velger: # for id, punktum for klasse, og bare taggnavnet for tagger. Den gir det første treffet, eller null hvis ingenting passer. querySelectorAll gir alle treffene.",
+      "huskeregel": "Samme velgere som i CSS."
+    },
+    {
+      "id": "dom-k3",
+      "tittel": "Endre tekst og klasser",
+      "ikon": "🎨",
+      "metafor": "JavaScript er scenearbeideren som bytter skilt og slår lys av og på. Hvordan lyset ser ut, bestemmer CSS-en.",
+      "kode": "const tittel = document.querySelector(\"#tittel\");\n\ntittel.textContent = \"Hei, Ducky!\";\ntittel.classList.add(\"stor\");\ntittel.classList.remove(\"skjult\");\ntittel.classList.toggle(\"aktiv\");",
+      "hl": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "regel": "textContent bytter teksten i et element. classList.add legger til en klasse, remove fjerner den, og toggle slår den av eller på. La CSS-en gjøre stylingen, og bruk JavaScript bare til å bytte klasser.",
+      "huskeregel": "JS bytter klasser, CSS styler."
+    },
+    {
+      "id": "dom-k4",
+      "tittel": "addEventListener: dørklokka",
+      "ikon": "🔔",
+      "metafor": "Du monterer en dørklokke og bestemmer hva som skal skje når noen ringer. Du ringer ikke på selv, du venter på gjesten.",
+      "kode": "const knapp = document.querySelector(\"button\");\n\nfunction siHei() {\n  console.log(\"Hei!\");\n}\n\nknapp.addEventListener(\"click\", siHei);",
+      "hl": [
+        7
+      ],
+      "regel": "addEventListener(hendelse, funksjon) lytter etter en hendelse, som \"click\". Send funksjonen uten (), så kjører nettleseren den først når hendelsen skjer. Du kan også skrive en pilfunksjon rett inn.",
+      "huskeregel": "Send funksjonen, ikke kallet."
+    },
+    {
+      "id": "dom-k5",
+      "tittel": "Bruk button til klikk",
+      "ikon": "♿",
+      "metafor": "En dør med håndtak forstår alle hvordan de skal åpne. En vegg du må vite at du skal dytte på, finner bare noen. En div med klikk-lytter er en slik hemmelig dør.",
+      "kode": "<div class=\"knapp\">Lagre</div>\n\n<button type=\"button\" class=\"knapp\">Lagre</button>",
+      "hl": [
+        3
+      ],
+      "regel": "En div kan få en klikk-lytter, men den kan ikke nås med Tab, virker ikke med Enter eller mellomrom, og skjermlesere sier ikke at den er en knapp. En button får alt dette gratis. Skriv type=\"button\" når knappen ligger i et skjema og ikke skal sende det.",
+      "huskeregel": "Klikkbart? Da er det en button (eller en lenke)."
+    },
+    {
+      "id": "dom-k6",
+      "tittel": "event: hva skjedde?",
+      "ikon": "📨",
+      "metafor": "Når dørklokka ringer, får du en lapp: hvem ringte, og når. Lappen er event-objektet.",
+      "kode": "const felt = document.querySelector(\"#navn\");\nconst hilsen = document.querySelector(\"#hilsen\");\n\nfelt.addEventListener(\"input\", (event) => {\n  hilsen.textContent = `Hei, ${event.target.value}!`;\n});",
+      "hl": [
+        4,
+        5
+      ],
+      "regel": "Funksjonen får et event-objekt. event.target er elementet hendelsen skjedde på. I et input-felt er .value teksten som står der. Hendelsen \"input\" skjer hver gang innholdet endres.",
+      "huskeregel": "event.target = hvem, .value = hva som står der."
+    },
+    {
+      "id": "dom-k7",
+      "tittel": "Skjemaer: preventDefault",
+      "ikon": "📝",
+      "metafor": "Et skjema er som et brev som sendes av gårde med en gang du slipper det. preventDefault holder igjen brevet, så du kan lese det selv først.",
+      "kode": "const skjema = document.querySelector(\"form\");\n\nskjema.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  console.log(\"Sendt uten å laste siden på nytt\");\n});",
+      "hl": [
+        3,
+        4
+      ],
+      "regel": "Når et skjema sendes, laster nettleseren siden på nytt. event.preventDefault() stopper det, så JavaScript kan ta over. Lytt på \"submit\" på form, ikke \"click\" på knappen: da virker det også når brukeren trykker Enter i et felt.",
+      "huskeregel": "submit på form + preventDefault."
+    }
+  ],
+  "leksjoner": [
+    {
+      "id": "dom-t1",
+      "tittel": "Teori: DOM-en",
+      "type": "teori",
+      "kort": [
+        "dom-k1",
+        "dom-k2",
+        "dom-k3"
+      ]
+    },
+    {
+      "id": "dom-l1",
+      "tittel": "Finn og endre elementer",
+      "type": "leksjon",
+      "kort": [
+        "dom-k1",
+        "dom-k2",
+        "dom-k3"
+      ],
+      "oppgaver": [
+        "dom-01",
+        "dom-02",
+        "dom-03",
+        "dom-04",
+        "dom-05",
+        "dom-06",
+        "dom-07",
+        "dom-08",
+        "dom-09",
+        "dom-10"
+      ],
+      "vscode": "Lag index.html med en h1 og et p-element med en id. Koble på script.js med <script src=\"script.js\" defer></script>. Finn p-en med querySelector og bytt teksten. Åpne siden i nettleseren, for eksempel med utvidelsen Live Server.",
+      "hoydepunkt": "DOM-en, å finne elementer med querySelector, og å endre tekst og klasser"
+    },
+    {
+      "id": "dom-kiste1",
+      "tittel": "Kiste",
+      "type": "kiste",
+      "kiste": "mellom"
+    },
+    {
+      "id": "dom-t2",
+      "tittel": "Teori: Events og knapper",
+      "type": "teori",
+      "kort": [
+        "dom-k4",
+        "dom-k5"
+      ]
+    },
+    {
+      "id": "dom-l2",
+      "tittel": "Klikk!",
+      "type": "leksjon",
+      "kort": [
+        "dom-k4",
+        "dom-k5"
+      ],
+      "oppgaver": [
+        "dom-11",
+        "dom-12",
+        "dom-13",
+        "dom-14",
+        "dom-15",
+        "dom-16",
+        "dom-17",
+        "dom-18",
+        "dom-19"
+      ],
+      "vscode": "Lag en button og et tall på siden. Hver gang du klikker, skal tallet øke med 1. Test at det virker med Tab og Enter også, uten mus.",
+      "hoydepunkt": "å lytte på klikk med addEventListener, og hvorfor klikkbare ting skal være button"
+    },
+    {
+      "id": "dom-t3",
+      "tittel": "Teori: event og skjemaer",
+      "type": "teori",
+      "kort": [
+        "dom-k6",
+        "dom-k7"
+      ]
+    },
+    {
+      "id": "dom-l3",
+      "tittel": "Skjemaer som svarer",
+      "type": "leksjon",
+      "kort": [
+        "dom-k6",
+        "dom-k7"
+      ],
+      "oppgaver": [
+        "dom-20",
+        "dom-21",
+        "dom-22",
+        "dom-23",
+        "dom-24",
+        "dom-25",
+        "dom-26",
+        "dom-27",
+        "dom-28"
+      ],
+      "vscode": "Lag et skjema med label og input for navn, og en send-knapp. Ved submit: stopp omlastingen og vis «Hei, navnet!» under skjemaet.",
+      "hoydepunkt": "event-objektet, value i input-felt, og skjemaer med submit og preventDefault"
+    },
+    {
+      "id": "dom-kiste2",
+      "tittel": "Kiste",
+      "type": "kiste",
+      "kiste": "stor"
+    },
+    {
+      "id": "dom-prove",
+      "tittel": "Temaprøve: DOM og events",
+      "type": "temaprove",
+      "kort": [],
+      "antall": 10,
+      "oppgaver": "alle",
+      "vscode": "Lag en mini-handleliste: et skjema der du skriver en vare, og ved submit legges varen til i en ul på siden. Tips: document.createElement(\"li\") lager et nytt li-element, og liste.append(li) legger det inn.",
+      "hoydepunkt": "DOM-en, querySelector, endring av tekst og klasser, events og skjemaer"
+    }
+  ],
+  "oppgaver": [
+    {
+      "id": "dom-01",
+      "type": "flervalg",
+      "kort": "dom-k1",
+      "sporsmal": "Hva er DOM-en?",
+      "valg": [
+        "Nettleserens tre av objekter, bygd fra HTML-en, som JavaScript kan endre",
+        "En egen fil du lager ved siden av HTML-en",
+        "Et CSS-rammeverk",
+        "En annen måte å skrive HTML på"
+      ],
+      "riktig": 0,
+      "forklaring": "Nettleseren leser HTML-en og bygger et tre av objekter. Det treet er DOM-en, og JavaScript når det via document."
+    },
+    {
+      "id": "dom-02",
+      "type": "flervalg",
+      "kort": "dom-k2",
+      "kodevalg": true,
+      "sporsmal": "Hvordan finner du elementet <h1 id=\"tittel\">?",
+      "valg": [
+        "document.querySelector(\"#tittel\")",
+        "document.querySelector(\"tittel\")",
+        "document.querySelector(\".tittel\")",
+        "document.querySelector(#tittel)"
+      ],
+      "riktig": 0,
+      "forklaring": "# betyr id, akkurat som i CSS. Velgeren er tekst, så den må stå i fnutter."
+    },
+    {
+      "id": "dom-03",
+      "type": "fyll-inn",
+      "kort": "dom-k2",
+      "sporsmal": "Fyll inn så du finner knappen med klassen lagre.",
+      "kode": "const knapp = document.querySelector(\"___\");",
+      "svar": [
+        ".lagre"
+      ],
+      "bank": [
+        ".lagre",
+        "#lagre",
+        "lagre",
+        "<lagre>"
+      ],
+      "forklaring": "Punktum betyr klasse, som i CSS. #lagre ville lett etter en id, og lagre alene etter en tagg som heter lagre."
+    },
+    {
+      "id": "dom-04",
+      "type": "finn-feilen",
+      "kort": "dom-k2",
+      "sporsmal": "HTML-en har <h1 id=\"tittel\">. Koden krasjer med «Cannot set properties of null». Trykk på linjen med feilen.",
+      "kode": "const tittel = document.querySelector(\"#Tittel\");\ntittel.textContent = \"Hei!\";",
+      "feilLinje": 1,
+      "forklaring": "id skiller mellom store og små bokstaver. #Tittel finner ingenting, så querySelector gir null, og null har ingen textContent.",
+      "hint": "Sammenlign id-en i HTML-en med velgeren bokstav for bokstav."
+    },
+    {
+      "id": "dom-05",
+      "type": "forutsi",
+      "kort": "dom-k3",
+      "sporsmal": "Hva står det i overskriften når siden har lastet?",
+      "kode": "<h1 id=\"tittel\">Hei</h1>\n<script>\n  const tittel = document.querySelector(\"#tittel\");\n  tittel.textContent = \"Kvakk!\";\n</script>",
+      "valg": [
+        "Kvakk!",
+        "Hei",
+        "HeiKvakk!",
+        "Hei\nKvakk!"
+      ],
+      "riktig": 0,
+      "forklaring": "textContent bytter ut all teksten i elementet. Hei erstattes med Kvakk!."
+    },
+    {
+      "id": "dom-06",
+      "type": "fyll-inn",
+      "kort": "dom-k3",
+      "sporsmal": "Fyll inn så teksten i meldingen blir «Lagret!».",
+      "kode": "const melding = document.querySelector(\"#melding\");\nmelding.___ = \"Lagret!\";",
+      "svar": [
+        "textContent"
+      ],
+      "bank": [
+        "textContent",
+        "classList",
+        "value",
+        "id"
+      ],
+      "forklaring": "textContent er teksten inni elementet. value bruker du på input-felt, ikke på vanlige elementer."
+    },
+    {
+      "id": "dom-07",
+      "type": "flervalg",
+      "kort": "dom-k3",
+      "sporsmal": "Du vil skjule et element. Hva er den ryddigste måten?",
+      "valg": [
+        "Legg til en klasse med classList.add(\"skjult\"), og la CSS-en skjule den",
+        "Slett elementet og lag det på nytt senere",
+        "Sett textContent til tom tekst",
+        "Bytt id på elementet"
+      ],
+      "riktig": 0,
+      "forklaring": "JavaScript bytter klasser, CSS-en styler. Da ligger utseendet ett sted, og det er lett å endre senere."
+    },
+    {
+      "id": "dom-08",
+      "type": "flervalg",
+      "kort": "dom-k3",
+      "sporsmal": "Boksen har ikke klassen aktiv fra før. Har den klassen etter koden?",
+      "kode": "const boks = document.querySelector(\".boks\");\nboks.classList.toggle(\"aktiv\");\nboks.classList.toggle(\"aktiv\");",
+      "valg": [
+        "Nei, toggle to ganger slår den på og så av igjen",
+        "Ja, den er lagt til to ganger",
+        "Ja, men bare én gang",
+        "Koden krasjer"
+      ],
+      "riktig": 0,
+      "forklaring": "Første toggle legger klassen til, andre toggle fjerner den."
+    },
+    {
+      "id": "dom-09",
+      "type": "dra-slipp",
+      "kort": "dom-k3",
+      "sporsmal": "Finn elementet med id hilsen og bytt teksten til «Hei, Ducky!». Én bit er en felle.",
+      "biter": [
+        "const hilsen = document.querySelector(\"#hilsen\");",
+        "hilsen.textContent = \"Hei, Ducky!\";"
+      ],
+      "ekstra": [
+        "hilsen = \"Hei, Ducky!\";"
+      ],
+      "forklaring": "Du må endre textContent på elementet. hilsen = ... prøver å bytte ut selve variabelen, og den er laget med const."
+    },
+    {
+      "id": "dom-10",
+      "type": "forklar-ducky",
+      "kort": "dom-k1",
+      "sporsmal": "Forklar for Ducky: hvordan endrer JavaScript det som står på siden?",
+      "punkter": [
+        "Nettleseren gjør HTML-en om til et tre av objekter, DOM-en",
+        "Du finner et element med querySelector og en CSS-velger",
+        "Du endrer det, for eksempel med textContent eller classList"
+      ],
+      "modellsvar": "Nettleseren bygger et tre av objekter fra HTML-en, DOM-en. Jeg finner elementet jeg vil endre med document.querySelector og en CSS-velger. Så endrer jeg det, for eksempel teksten med textContent eller klassene med classList."
+    },
+    {
+      "id": "dom-11",
+      "type": "flervalg",
+      "kort": "dom-k4",
+      "kodevalg": true,
+      "sporsmal": "Hvordan kobler du funksjonen lagre til et klikk på knappen?",
+      "valg": [
+        "knapp.addEventListener(\"click\", lagre);",
+        "knapp.addEventListener(\"click\", lagre());",
+        "knapp.addEventListener(click, lagre);",
+        "knapp.click = lagre();"
+      ],
+      "riktig": 0,
+      "forklaring": "Send funksjonen uten (). Med lagre() kjører den med en gang. Hendelsesnavnet er tekst, så \"click\" står i fnutter."
+    },
+    {
+      "id": "dom-12",
+      "type": "finn-feilen",
+      "kort": "dom-k4",
+      "sporsmal": "«Lagret!» skrives med en gang siden laster, før noen har klikket. Trykk på linjen med feilen.",
+      "kode": "const knapp = document.querySelector(\"#lagre\");\n\nfunction lagre() {\n  console.log(\"Lagret!\");\n}\n\nknapp.addEventListener(\"click\", lagre());",
+      "feilLinje": 7,
+      "forklaring": "lagre() kaller funksjonen med en gang. Skriv lagre uten (), så venter nettleseren til noen klikker."
+    },
+    {
+      "id": "dom-13",
+      "type": "fyll-inn",
+      "kort": "dom-k4",
+      "sporsmal": "Fyll inn så det skrives «Kvakk!» når knappen klikkes.",
+      "kode": "const knapp = document.querySelector(\"button\");\nknapp.addEventListener(\"___\", () => {\n  console.log(\"Kvakk!\");\n});",
+      "svar": [
+        "click"
+      ],
+      "bank": [
+        "click",
+        "onClick",
+        "klikk",
+        "press"
+      ],
+      "forklaring": "Hendelsen heter \"click\", med små bokstaver. onClick er navnet du bruker i React senere."
+    },
+    {
+      "id": "dom-14",
+      "type": "forutsi",
+      "kort": "dom-k4",
+      "sporsmal": "Brukeren klikker på knappen tre ganger. Hva står i konsollen?",
+      "kode": "let antall = 0;\nconst knapp = document.querySelector(\"button\");\n\nknapp.addEventListener(\"click\", () => {\n  antall = antall + 1;\n  console.log(antall);\n});",
+      "valg": [
+        "1\n2\n3",
+        "3",
+        "1\n1\n1",
+        "0\n1\n2"
+      ],
+      "riktig": 0,
+      "forklaring": "Funksjonen kjører én gang per klikk. antall er laget utenfor, så den husker verdien og øker hver gang."
+    },
+    {
+      "id": "dom-15",
+      "type": "dra-slipp",
+      "kort": "dom-k4",
+      "sporsmal": "Få knappen til å skrive «Hei!» i konsollen ved klikk. Én bit er en felle.",
+      "biter": [
+        "const knapp = document.querySelector(\"button\");",
+        "knapp.addEventListener(\"click\", () => {",
+        "console.log(\"Hei!\");",
+        "});"
+      ],
+      "ekstra": [
+        "knapp.addEventListener(\"click\", console.log(\"Hei!\"));"
+      ],
+      "forklaring": "Fellen kjører console.log med en gang og sender svaret, ikke en funksjon. Pakk koden inn i en pilfunksjon."
+    },
+    {
+      "id": "dom-16",
+      "type": "flervalg",
+      "kort": "dom-k5",
+      "a11y": true,
+      "sporsmal": "Hvorfor er en button bedre enn en div med klikk-lytter?",
+      "valg": [
+        "button kan nås med Tab, trykkes med Enter og mellomrom, og skjermlesere sier at det er en knapp",
+        "button laster raskere",
+        "div kan ikke ha klikk-lyttere",
+        "button har penere farger"
+      ],
+      "riktig": 0,
+      "forklaring": "En div kan få klikk-lytter, men bare musebrukere kan bruke den. button gir tastatur, fokus og riktig rolle gratis."
+    },
+    {
+      "id": "dom-17",
+      "type": "finn-feilen",
+      "kort": "dom-k5",
+      "sporsmal": "«Legg til» virker med mus, men ikke med tastatur. Trykk på linjen som bør endres.",
+      "kode": "<h2>Handleliste</h2>\n<div class=\"knapp\" id=\"legg-til\">Legg til</div>\n<ul id=\"liste\"></ul>",
+      "feilLinje": 2,
+      "forklaring": "Bytt til <button type=\"button\" class=\"knapp\" id=\"legg-til\">. Da kan den nås med Tab og trykkes med Enter og mellomrom.",
+      "a11y": true
+    },
+    {
+      "id": "dom-18",
+      "type": "flervalg",
+      "kort": "dom-k5",
+      "a11y": true,
+      "sporsmal": "Hvorfor skriver vi type=\"button\" på en knapp som ligger inni et skjema?",
+      "valg": [
+        "Ellers er knappen en send-knapp som sender skjemaet",
+        "Ellers vises den ikke",
+        "Skjermlesere krever det på alle knapper",
+        "Det gjør knappen blå"
+      ],
+      "riktig": 0,
+      "forklaring": "Inni et form er standardtypen submit. En knapp som skal gjøre noe annet enn å sende, trenger type=\"button\"."
+    },
+    {
+      "id": "dom-19",
+      "type": "forklar-ducky",
+      "kort": "dom-k4",
+      "sporsmal": "Forklar for Ducky: hva gjør addEventListener, og hvorfor står det ingen () etter funksjonsnavnet?",
+      "punkter": [
+        "addEventListener lytter etter en hendelse, som click",
+        "Du gir den en funksjon som skal kjøres når hendelsen skjer",
+        "Med () ville funksjonen kjørt med en gang",
+        "Uten () sender du funksjonen, så nettleseren kan kalle den senere"
+      ],
+      "modellsvar": "addEventListener er som å montere en dørklokke: jeg sier hvilken hendelse jeg venter på, for eksempel click, og hvilken funksjon som skal kjøres da. Jeg skriver funksjonsnavnet uten (), fordi jeg vil gi bort funksjonen, ikke kjøre den nå."
+    },
+    {
+      "id": "dom-20",
+      "type": "flervalg",
+      "kort": "dom-k6",
+      "sporsmal": "Hva er event.target?",
+      "valg": [
+        "Elementet hendelsen skjedde på",
+        "Funksjonen som kjøres",
+        "Navnet på hendelsen, som click",
+        "Teksten i et felt"
+      ],
+      "riktig": 0,
+      "forklaring": "event.target peker på elementet hendelsen skjedde på. Er det et input-felt, finner du teksten i event.target.value."
+    },
+    {
+      "id": "dom-21",
+      "type": "forutsi",
+      "kort": "dom-k6",
+      "sporsmal": "Brukeren skriver Mia i feltet. Hva står i #hilsen til slutt?",
+      "kode": "const felt = document.querySelector(\"#navn\");\nconst hilsen = document.querySelector(\"#hilsen\");\n\nfelt.addEventListener(\"input\", (event) => {\n  hilsen.textContent = `Hei, ${event.target.value}!`;\n});",
+      "valg": [
+        "Hei, Mia!",
+        "Hei, !",
+        "Hei, ${event.target.value}!",
+        "Hei, M!"
+      ],
+      "riktig": 0,
+      "forklaring": "input skjer for hver bokstav, så teksten oppdateres underveis: Hei, M! og Hei, Mi! før Hei, Mia!."
+    },
+    {
+      "id": "dom-22",
+      "type": "fyll-inn",
+      "kort": "dom-k6",
+      "sporsmal": "Fyll inn så du får teksten brukeren har skrevet.",
+      "kode": "felt.addEventListener(\"input\", (event) => {\n  console.log(event.target.___);\n});",
+      "svar": [
+        "value"
+      ],
+      "bank": [
+        "value",
+        "textContent",
+        "target",
+        "text"
+      ],
+      "forklaring": "I et input-felt ligger teksten i value."
+    },
+    {
+      "id": "dom-23",
+      "type": "flervalg",
+      "kort": "dom-k7",
+      "sporsmal": "Hva skjer som standard når et skjema sendes?",
+      "valg": [
+        "Nettleseren sender skjemaet og laster siden på nytt",
+        "Ingenting, før JavaScript gjør noe",
+        "Skjemaet tømmes, men siden står",
+        "Nettleseren viser en feilmelding"
+      ],
+      "riktig": 0,
+      "forklaring": "Standarden er å sende og laste siden på nytt. Det er dette preventDefault stopper."
+    },
+    {
+      "id": "dom-24",
+      "type": "finn-feilen",
+      "kort": "dom-k7",
+      "sporsmal": "Siden laster på nytt når skjemaet sendes, og «Takk!» vises aldri. Trykk på linjen med feilen.",
+      "kode": "const skjema = document.querySelector(\"form\");\nconst melding = document.querySelector(\"#melding\");\n\nskjema.addEventListener(\"submit\", (event) => {\n  event.preventdefault();\n  melding.textContent = \"Takk!\";\n});",
+      "feilLinje": 5,
+      "forklaring": "Det heter preventDefault, med stor D. JavaScript skiller mellom store og små bokstaver, så linje 5 gir en feil, og siden lastes på nytt.",
+      "hint": "Se nøye på store og små bokstaver."
+    },
+    {
+      "id": "dom-25",
+      "type": "fyll-inn",
+      "kort": "dom-k7",
+      "sporsmal": "Fyll inn så skjemaet ikke laster siden på nytt.",
+      "kode": "skjema.addEventListener(\"___\", (event) => {\n  event.___();\n});",
+      "svar": [
+        "submit",
+        "preventDefault"
+      ],
+      "bank": [
+        "submit",
+        "preventDefault",
+        "click",
+        "stop"
+      ],
+      "forklaring": "Lytt på submit på skjemaet, og stopp standardoppførselen med event.preventDefault()."
+    },
+    {
+      "id": "dom-26",
+      "type": "flervalg",
+      "kort": "dom-k7",
+      "a11y": true,
+      "sporsmal": "Hvorfor lytter vi på submit på form, og ikke på click på send-knappen?",
+      "valg": [
+        "submit skjer også når brukeren trykker Enter i et felt",
+        "click virker ikke på knapper i skjemaer",
+        "submit er raskere",
+        "Det er ingen forskjell"
+      ],
+      "riktig": 0,
+      "forklaring": "Mange, blant annet tastaturbrukere, sender skjemaer med Enter. submit fanger opp alle måtene å sende på."
+    },
+    {
+      "id": "dom-27",
+      "type": "dra-slipp",
+      "kort": "dom-k7",
+      "sporsmal": "Stopp omlastingen og vis «Takk!» når skjemaet sendes. Én bit er en felle.",
+      "biter": [
+        "skjema.addEventListener(\"submit\", (event) => {",
+        "event.preventDefault();",
+        "melding.textContent = \"Takk!\";",
+        "});"
+      ],
+      "ekstra": [
+        "skjema.addEventListener(\"click\", (event) => {"
+      ],
+      "forklaring": "Lytt på submit, og stopp omlastingen før du viser meldingen."
+    },
+    {
+      "id": "dom-28",
+      "type": "forklar-ducky",
+      "kort": "dom-k7",
+      "sporsmal": "Forklar for Ducky: hva gjør event.preventDefault() i et skjema?",
+      "punkter": [
+        "Et skjema sender og laster siden på nytt som standard",
+        "preventDefault stopper det som skjer som standard",
+        "Da kan JavaScript ta over og vise resultatet selv"
+      ],
+      "modellsvar": "Når et skjema sendes, laster nettleseren siden på nytt, og alt jeg har vist forsvinner. event.preventDefault() stopper det. Da kan JavaScript ta over, for eksempel vise en takkemelding."
+    }
+  ]
+}

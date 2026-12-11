@@ -1,0 +1,78 @@
+{
+  "_info": "Dagsmål: ett hovedmål hver dag, pluss noen roterende mål som trekkes per dag. 'ikon' er en nøkkel i ikoner.json (emojien vises etter teksten). 'type' er telleren i motoren, 'mal' er hvor mange som trengs, 'kiste' er kista du får (se belonninger.json).",
+  "hoved": {
+    "id": "okt",
+    "ikon": "maal-okt",
+    "tekst": "Fullfør én økt",
+    "type": "okter",
+    "mal": 1,
+    "kiste": "stor"
+  },
+  "antallRoterende": 3,
+  "roterende": [
+    {
+      "id": "rad5",
+      "ikon": "maal-rad",
+      "tekst": "Få 5 riktige på rad",
+      "type": "rad",
+      "mal": 5,
+      "kiste": "liten"
+    },
+    {
+      "id": "riktig15",
+      "ikon": "maal-okt",
+      "tekst": "Svar riktig på 15 oppgaver",
+      "type": "riktige",
+      "mal": 15,
+      "kiste": "mellom"
+    },
+    {
+      "id": "ny1",
+      "ikon": "maal-ny",
+      "tekst": "Lær ett nytt teorikort",
+      "type": "nyeKort",
+      "mal": 1,
+      "kiste": "mellom"
+    },
+    {
+      "id": "rep3",
+      "ikon": "maal-rep",
+      "tekst": "Svar riktig på 3 repetisjonsoppgaver",
+      "type": "repRiktige",
+      "mal": 3,
+      "kiste": "mellom"
+    },
+    {
+      "id": "hint0",
+      "ikon": "maal-hint",
+      "tekst": "Fullfør en økt uten hint",
+      "type": "oktUtenHint",
+      "mal": 1,
+      "kiste": "liten"
+    },
+    {
+      "id": "ducky1",
+      "ikon": "maal-ducky",
+      "tekst": "Forklar noe for Ducky",
+      "type": "forklar",
+      "mal": 1,
+      "kiste": "liten"
+    },
+    {
+      "id": "bug2",
+      "ikon": "maal-bug",
+      "tekst": "Finn 2 bugs",
+      "type": "bugs",
+      "mal": 2,
+      "kiste": "liten"
+    },
+    {
+      "id": "les2",
+      "ikon": "maal-lese",
+      "tekst": "Les 2 teorikort",
+      "type": "lesteKort",
+      "mal": 2,
+      "kiste": "liten"
+    }
+  ]
+}

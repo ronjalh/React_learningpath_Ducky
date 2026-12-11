@@ -1,0 +1,13 @@
+/* Ducky med snakkeboble */
+.hjem-topp{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:end}
+.ducky{display:block;width:100%;height:auto}
+.lag{position:relative;display:block;aspect-ratio:200/210}
+/* Ducky tegnes vendt mot venstre og speilvendes aldri (tekst og antrekk i bildene blir feil da).
+   Står det en snakkeboble ved siden av, flyttes Ducky til høyre så hen ser mot boblen. */
+.hjem-topp:has(>.prat){grid-template-columns:1fr 120px}
+.hjem-topp>.ducky,.duckylinje>.ducky{order:2}
+.hjem-topp:not(:has(>.prat))>.ducky{order:0}.lag img{position:absolute;inset:0;width:100%;height:100%}
+.prat{position:relative;background:var(--kort);border:2.5px solid var(--strek);border-radius:18px;padding:12px 14px;font-weight:800;margin-bottom:28px}
+.prat::after{content:"";position:absolute;right:-11px;bottom:18px;width:18px;height:18px;background:var(--kort);border-top:2.5px solid var(--strek);border-right:2.5px solid var(--strek);transform:rotate(45deg)}
+.duckylinje{display:grid;grid-template-columns:1fr 72px;gap:10px;align-items:end}
+.duckylinje .prat{margin-bottom:12px;font-size:15px}

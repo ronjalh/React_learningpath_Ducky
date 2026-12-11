@@ -10,7 +10,7 @@ og går videre til React (props, og flere temaer etter hvert).
 
 ## Prøv appen
 
-👉 **https://ronjalh.github.io/react_learningpath_ducky/**
+👉 **https://ronjalh.github.io/React_learningpath_Ducky/**
 
 Fremgangen lagres i nettleseren din (localStorage) på den enheten du bruker.
 Bytter du nettleser eller tømmer nettleserdata, starter du på nytt.
@@ -20,7 +20,7 @@ Bytter du nettleser eller tømmer nettleserdata, starter du på nytt.
 Da kan fremgangen din følge deg mellom mobil og PC via Claude-kontoen din.
 Gi Claude lenken til dette repoet og skriv for eksempel:
 
-> Hent filene fra https://github.com/ronjalh/react_learningpath_ducky og publiser
+> Hent filene fra https://github.com/ronjalh/React_learningpath_Ducky og publiser
 > dem som en artifact til meg, med index.html i roten og alle mappene som de er.
 > Appen lagrer fremgang med `window.claude.use('db')` i samlingen
 > `data/users/{bruker-id}` (dokumentet `progress`), og feilrapporter i `rapporter`.

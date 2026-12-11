@@ -1,0 +1,116 @@
+{
+  "_info": "Temaene i stien, i samme rekkefølge som React-roadmappen (8 uker). Flere temaer kan ha samme uke. Nytt tema = ny JSON-fil i leksjoner/ + sett 'fil' her. lucide: navnet på et Lucide-ikon i motor/lucide.js (vises i ukevelgeren og stien). farge: react | js | html | a11y | ren | aksent",
+  "temaer": [
+    {
+      "id": "js-grunnmur",
+      "uke": 1,
+      "navn": "Variabler og funksjoner",
+      "farge": "js",
+      "ikon": "🟨",
+      "lucide": "brick-wall",
+      "fil": "js-grunnmur.json"
+    },
+    {
+      "id": "js-lister",
+      "uke": 1,
+      "navn": "Arrays og objekter",
+      "farge": "js",
+      "ikon": "🗂️",
+      "lucide": "brick-wall",
+      "fil": "js-lister.json"
+    },
+    {
+      "id": "js-dom",
+      "uke": 1,
+      "navn": "DOM og events",
+      "farge": "js",
+      "ikon": "🖱️",
+      "lucide": "brick-wall",
+      "fil": "js-dom.json"
+    },
+    {
+      "id": "html-css",
+      "uke": 1,
+      "navn": "Semantisk HTML og flexbox",
+      "farge": "html",
+      "ikon": "🧱",
+      "lucide": "code-xml",
+      "fil": "html-css.json"
+    },
+    {
+      "id": "jsx",
+      "uke": 2,
+      "navn": "JSX og komponenter",
+      "farge": "react",
+      "ikon": "⚛️",
+      "lucide": "atom",
+      "fil": null,
+      "kommer": true,
+      "tekst": "Vite-oppsett, JSX og én komponent = én jobb"
+    },
+    {
+      "id": "props",
+      "uke": 2,
+      "navn": "Props",
+      "farge": "react",
+      "ikon": "📦",
+      "lucide": "atom",
+      "fil": "props.json"
+    },
+    {
+      "id": "lister",
+      "uke": 2,
+      "navn": "Lister og key",
+      "farge": "react",
+      "ikon": "📋",
+      "lucide": "atom",
+      "fil": null,
+      "kommer": true,
+      "tekst": "map i JSX og key"
+    },
+    {
+      "id": "state",
+      "uke": 3,
+      "navn": "State og events",
+      "farge": "react",
+      "ikon": "🔄",
+      "lucide": "atom",
+      "fil": null,
+      "kommer": true,
+      "tekst": "useState, events, betinget rendering, knapp vs. div"
+    },
+    {
+      "id": "skjema",
+      "uke": 4,
+      "navn": "Skjemaer",
+      "farge": "a11y",
+      "ikon": "📝",
+      "lucide": "accessibility",
+      "fil": null,
+      "kommer": true,
+      "tekst": "Kontrollerte skjemaer, løfte state opp, labels og feilmeldinger"
+    },
+    {
+      "id": "data",
+      "uke": 5,
+      "navn": "Data utenfra",
+      "farge": "aksent",
+      "ikon": "🌦️",
+      "lucide": "cloud-download",
+      "fil": null,
+      "kommer": true,
+      "tekst": "useEffect, fetch, async/await, aria-live"
+    },
+    {
+      "id": "struktur",
+      "uke": 6,
+      "navn": "Struktur og gjenbruk",
+      "farge": "ren",
+      "ikon": "🧰",
+      "lucide": "wrench",
+      "fil": null,
+      "kommer": true,
+      "tekst": "Custom hooks, React Router, Context, første tester"
+    }
+  ]
+}

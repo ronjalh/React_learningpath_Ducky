@@ -1,0 +1,222 @@
+{
+  "_info": "Ikon per nøkkel. 'emoji' brukes nå. Legg til 'bilde' (sti til en SVG/PNG) for å bytte til et egentegnet ikon; da vises bildet i stedet for emojien.",
+  "brodsmuler": {
+    "emoji": "🍞",
+    "bilde": "assets/events/jul/overraskelse-brodsmuler.svg",
+    "navn": "brødsmuler"
+  },
+  "antrekk": {
+    "emoji": "🎀",
+    "bilde": "assets/events/jul/overraskelse-antrekk.svg",
+    "navn": "antrekk"
+  },
+  "kodefakta": {
+    "emoji": "💬",
+    "bilde": "assets/events/jul/overraskelse-kodefakta.svg",
+    "navn": "kodefakta"
+  },
+  "xp": {
+    "emoji": "🪶",
+    "lucide": "feather",
+    "navn": "XP"
+  },
+  "streak": {
+    "emoji": "🔥",
+    "navn": "streak"
+  },
+  "kiste": {
+    "emoji": "🎁",
+    "navn": "kiste"
+  },
+  "kule": {
+    "emoji": "🔴",
+    "bilde": "assets/events/jul/kule-vanlig.svg",
+    "navn": "julekule"
+  },
+  "stjerne": {
+    "emoji": "⭐",
+    "bilde": "assets/events/jul/stjerne.svg",
+    "navn": "stjerne"
+  },
+  "fro": {
+    "emoji": "🌱",
+    "navn": "nytt"
+  },
+  "kvist": {
+    "emoji": "🌿",
+    "navn": "på vei"
+  },
+  "tre": {
+    "emoji": "🌳",
+    "navn": "mestret"
+  },
+  "props": {
+    "emoji": "📦",
+    "navn": "Props"
+  },
+  "teori": {
+    "emoji": "📖",
+    "navn": "teori"
+  },
+  "ov": {
+    "emoji": "✏️",
+    "navn": "øving"
+  },
+  "repetisjon": {
+    "emoji": "🔁",
+    "navn": "repetisjon"
+  },
+  "temaprove": {
+    "emoji": "🏁",
+    "navn": "temaprøve"
+  },
+  "vscode": {
+    "emoji": "💻",
+    "navn": "VS Code"
+  },
+  "rapport": {
+    "emoji": "🚩",
+    "navn": "rapporter feil"
+  },
+  "maal-okt": {
+    "emoji": "🎯",
+    "navn": "økt"
+  },
+  "maal-rad": {
+    "emoji": "🎳",
+    "navn": "på rad"
+  },
+  "maal-ny": {
+    "emoji": "🌱",
+    "navn": "nytt"
+  },
+  "maal-rep": {
+    "emoji": "🔁",
+    "navn": "repetisjon"
+  },
+  "maal-hint": {
+    "emoji": "🙈",
+    "navn": "uten hint"
+  },
+  "maal-ducky": {
+    "emoji": "🦆",
+    "navn": "forklar"
+  },
+  "maal-bug": {
+    "emoji": "🐞",
+    "navn": "bug"
+  },
+  "maal-lese": {
+    "emoji": "📖",
+    "navn": "lese"
+  },
+  "badge-streak": {
+    "emoji": "🔥",
+    "navn": "Streak"
+  },
+  "badge-komponent": {
+    "emoji": "🧩",
+    "navn": "Komponent-mester"
+  },
+  "badge-bug": {
+    "emoji": "🐞",
+    "navn": "Bug-jeger"
+  },
+  "badge-ducky": {
+    "emoji": "🦆",
+    "navn": "Forklar for Ducky"
+  },
+  "badge-a11y": {
+    "emoji": "♿",
+    "navn": "A11y-detektiv"
+  },
+  "badge-rep": {
+    "emoji": "🧠",
+    "navn": "Hukommelse"
+  },
+  "stempel-forste": {
+    "emoji": "🎉"
+  },
+  "stempel-kiste": {
+    "emoji": "🎁"
+  },
+  "stempel-tema": {
+    "emoji": "📦"
+  },
+  "stempel-rep": {
+    "emoji": "🧠"
+  },
+  "stempel-ducky": {
+    "emoji": "🦆"
+  },
+  "stempel-jul": {
+    "emoji": "🎄"
+  },
+  "dekor-siv": {
+    "emoji": "🌾"
+  },
+  "dekor-lilje": {
+    "emoji": "🪷"
+  },
+  "dekor-bat": {
+    "emoji": "⛵"
+  },
+  "dekor-stein": {
+    "emoji": "🪨"
+  },
+  "dekor-lykt": {
+    "emoji": "🏮"
+  },
+  "pute": {
+    "emoji": "🛟"
+  },
+  "_noder": "Ikon per nodetype i stien (Lucide-navn). Nodetypen er 'type' i leksjonsfila: teori, leksjon, svake, repetisjon, video, forklar, debug, bygg, temaprove.",
+  "node-teori": {
+    "lucide": "book-open",
+    "navn": "teori"
+  },
+  "node-leksjon": {
+    "lucide": "star",
+    "navn": "leksjon"
+  },
+  "node-svake": {
+    "lucide": "target",
+    "navn": "svake punkter"
+  },
+  "node-repetisjon": {
+    "lucide": "repeat",
+    "navn": "repetisjon"
+  },
+  "node-video": {
+    "lucide": "video",
+    "navn": "video"
+  },
+  "node-forklar": {
+    "lucide": "message-circle",
+    "navn": "forklar for Ducky"
+  },
+  "node-debug": {
+    "lucide": "bug",
+    "navn": "debug"
+  },
+  "node-bygg": {
+    "lucide": "hammer",
+    "navn": "bygg"
+  },
+  "node-temaprove": {
+    "lucide": "trophy",
+    "navn": "temaprøve"
+  },
+  "stempel-js-grunnmur": {
+    "emoji": "🟨"
+  },
+  "stempel-js-lister": {
+    "emoji": "🗂️"
+  },
+  "stempel-js-dom": {
+    "emoji": "🖱️"
+  },
+  "stempel-html-css": {
+    "emoji": "🧱"
+  }
+}

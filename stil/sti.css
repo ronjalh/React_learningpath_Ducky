@@ -1,0 +1,53 @@
+/* Hjem: ukekart med steiner (og eldre sti/node-stiler) */
+.hjem-b{padding-bottom:170px}
+.temaboks{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:var(--r);border:2.5px solid var(--strek);background:var(--react-s);color:var(--ink);box-shadow:var(--skygge);position:sticky;top:70px;z-index:3}
+.temaboks.js{background:var(--js-s)}.temaboks.a11y{background:var(--a11y-s)}.temaboks.html{background:var(--html-s)}.temaboks.ren{background:var(--ren-s)}.temaboks.aksent{background:var(--aksent-s)}
+.temaboks .stor-emo{font-size:30px}
+.temaboks .tema-ic{display:grid;place-items:center}.temaboks .tema-ic .ic{width:32px;height:32px}
+.temaboks .bar{height:8px;border-radius:9px;background:var(--linje);overflow:hidden;width:100%}
+.temaboks .bar i{display:block;height:100%;background:var(--react)}
+.ic.ned{transform:rotate(90deg)}
+.ukesti{display:flex;flex-direction:column;align-items:center;gap:22px;padding:8px 0 20px;position:relative}
+.ukesti::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:4px dotted var(--linje);transform:translateX(-50%);z-index:-1}
+.ukeskille{align-self:stretch;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;color:var(--dempet);background:var(--bg);padding:4px 0;letter-spacing:.02em}
+.ukeskille::before,.ukeskille::after{content:"";flex:1;border-top:2px dashed var(--linje)}
+.stein{display:grid;justify-items:center;gap:6px;background:none;border:0;color:var(--ink);padding:0;text-align:center;max-width:220px;position:relative}
+/* Steinene er ekte sirkler. Tykkelsen er en kant under (skygge), ikke en høyere sirkel. */
+.stein .rund{position:relative;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:28px;border:3px solid var(--strek);background:var(--kort);box-shadow:0 5px 0 var(--strek)}
+.stein .rund .ic{width:30px;height:30px;stroke-width:2.4}
+.stein .navn{font-weight:900;font-size:15px;line-height:1.25;background:var(--bg);padding:0 6px;border-radius:8px}
+.stein.ferdig .rund{background:var(--react-flate);color:var(--react-flate-ink);font-weight:900}
+.stein.na .rund{width:84px;height:84px;font-size:34px;background:var(--html-flate);color:var(--html-flate-ink);animation:puls 2s ease-in-out infinite}
+.stein.na .rund .ic{width:38px;height:38px}
+/* Ringen rundt aktiv stein: en sirkel med samme sentrum som steinen (pluss halve kanten), så mellomrommet blir jevnt. */
+.stein.na .rund::after{content:"";position:absolute;left:50%;top:calc(50% + 2.5px);width:calc(100% + 34px);height:calc(100% + 34px);transform:translate(-50%,-50%);border-radius:50%;border:6px solid color-mix(in srgb,var(--html) 45%,transparent);pointer-events:none}
+.stein.senere .rund,.stein.laast .rund{background:var(--kort2);border-color:var(--linje);box-shadow:0 6px 0 var(--linje);color:var(--dempet)}
+.stein.rep .rund{background:var(--a11y-flate);color:var(--a11y-flate-ink)}
+/* Kiste-node: den tegnede kista står fritt på bakgrunnen */
+.stein.kiste{width:104px}
+.stein.kiste img{width:104px;height:94px;object-fit:contain}
+.stein.kiste.klar img{animation:vipp 1.4s ease-in-out infinite}
+.stein.kiste.senere img{filter:grayscale(.7);opacity:.55}
+.stein .boble{position:absolute;top:-60px;left:50%;transform:translateX(-50%);background:var(--kort);border:2.5px solid var(--strek);border-radius:14px;padding:4px 12px;font-weight:900;font-size:14px;white-space:nowrap}
+.stein .boble::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:var(--kort);border-right:2.5px solid var(--strek);border-bottom:2.5px solid var(--strek);transform:translateX(-50%) rotate(45deg)}
+.na-rad{position:relative;display:grid;justify-items:center;margin-top:56px}
+.ducky-ved{position:absolute;left:calc(50% + 62px);top:-6px;width:86px}
+.fortsett-fast{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center;padding:10px 14px;background:linear-gradient(transparent,var(--bg) 30%)}
+.fortsett-fast .knapp{max-width:532px}
+.fortsett-fast .knapp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* eldre sti */
+.sti{display:grid;gap:0;position:relative}
+.tema-hode{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r);border:2.5px solid var(--strek);margin:6px 0 4px}
+.tema-hode.react{background:var(--react-s)}.tema-hode.js{background:var(--js-s)}.tema-hode.a11y{background:var(--a11y-s)}
+.tema-hode .stor-emo{font-size:30px}
+.tema-hode.kommer{border-style:dashed;border-color:var(--linje);opacity:.75}
+.node{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:8px 4px;position:relative;background:none;border:0;text-align:start;width:100%;color:var(--ink)}
+.node::before{content:"";position:absolute;left:35px;top:-8px;bottom:-8px;border-left:3px dotted var(--linje);z-index:-1}
+.node .rund{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;border:3px solid var(--strek);background:var(--kort);box-shadow:0 4px 0 var(--strek)}
+.node.ferdig .rund{background:var(--react)}
+.node.neste .rund{background:var(--html);animation:puls 2s ease-in-out infinite}
+.node.laast .rund{border-style:dashed;border-color:var(--linje);box-shadow:none;opacity:.6}
+.node.prove .rund{border-radius:20px}
+.node .navn{font-weight:900;font-size:17px}
+@keyframes puls{50%{transform:scale(1.06)}}

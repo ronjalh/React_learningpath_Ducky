@@ -1,0 +1,9 @@
+{
+  "_info": "Rekkefølgen på temaene = ukene i stien (uke 1, uke 2 …). Nytt tema = ny JSON-fil i leksjoner/ + én linje her. farge: react | js | html | a11y | ren | aksent",
+  "temaer": [
+    { "id": "props", "uke": 1, "navn": "Props", "farge": "react", "ikon": "📦", "fil": "props.json" },
+    { "id": "state", "uke": 2, "navn": "State", "farge": "react", "ikon": "🔄", "fil": null, "kommer": true },
+    { "id": "lister", "uke": 3, "navn": "Lister og key", "farge": "js", "ikon": "📋", "fil": null, "kommer": true },
+    { "id": "a11y", "uke": 4, "navn": "Tilgjengelig React", "farge": "a11y", "ikon": "♿", "fil": null, "kommer": true }
+  ]
+}

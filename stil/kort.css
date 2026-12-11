@@ -1,0 +1,25 @@
+/* Kort, lister, bannere og søk (brukes på flere skjermer) */
+.banner{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--r);border:2.5px solid var(--strek);background:var(--react-s);color:var(--ink);text-decoration:none;box-shadow:var(--skygge);width:100%;text-align:start}
+.banner img{width:64px;height:64px;flex:none}
+.banner .txt{flex:1;display:grid;gap:2px}
+.banner.jul{background:light-dark(#DDF5EF,#173A35)}
+.banner.rep{background:var(--a11y-s)}
+
+/* teorikort */
+.teori{background:var(--kort);border:2.5px solid var(--strek);border-radius:22px;padding:18px;display:grid;gap:14px;box-shadow:0 4px 0 var(--strek)}
+.teori .metafor{display:flex;gap:12px;align-items:flex-start;background:var(--js-s);border-radius:14px;padding:12px}
+.teori .metafor .stor-emo{font-size:30px;line-height:1}
+.huske{display:flex;gap:10px;align-items:center;background:var(--html-s);border-radius:14px;padding:12px;font-weight:900}
+.teori .metafor{display:grid;grid-template-columns:auto minmax(0,1fr)}
+
+.liste{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.liste li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--kort);border:2px solid var(--linje);font-weight:800}
+.liste li.rett{border-color:var(--ok)}.liste li.gal{border-color:var(--feil)}
+
+.sok{width:100%;min-height:50px;border-radius:16px;border:2.5px solid var(--strek);background:var(--kort);padding:10px 14px;font-size:16px;font-weight:700}
+.kortrad{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid var(--linje);background:var(--kort);text-align:start;width:100%;color:var(--ink);min-height:56px}
+.kortrad .mestring{font-size:22px;display:grid;place-items:center}
+/* Kodeboka: temaoverskrift som legger sammen og åpner temaet */
+.tema-bryter{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 0;background:none;border:0;color:var(--ink);font:inherit;text-align:start}
+.tema-bryter span{flex:1}
+.tema-bryter .ic{transition:transform .2s}

@@ -1,0 +1,734 @@
+{
+  "id": "js-grunnmur",
+  "navn": "Variabler og funksjoner",
+  "farge": "js",
+  "ikon": "🟨",
+  "kort": [
+    {
+      "id": "js-k1",
+      "tittel": "En variabel er en boks med navnelapp",
+      "ikon": "🏷️",
+      "metafor": "Du limer en lapp med «poeng» på en boks og legger tallet 0 oppi. Navnet er lappen, verdien er det som ligger i boksen.",
+      "kode": "const navn = \"Ducky\";\nlet poeng = 0;\npoeng = poeng + 10;\nconsole.log(navn, poeng); // Ducky 10",
+      "hl": [
+        1,
+        2,
+        3
+      ],
+      "regel": "const lager en variabel som ikke kan få en ny verdi. let lager en variabel som kan få ny verdi senere, som på linje 3. Bruk const som standard, og let bare når verdien må byttes. (var er den gamle måten, den hopper vi over.)",
+      "huskeregel": "const først, let når den må endres."
+    },
+    {
+      "id": "js-k2",
+      "tittel": "Tekst, tall og sant/usant",
+      "ikon": "🛒",
+      "metafor": "En handlelapp har ord (melk), tall (2 liter) og en hake for kjøpt eller ikke. JavaScript har de samme tre grunntypene.",
+      "kode": "const vare = \"melk\";   // tekst (string)\nconst antall = 2;      // tall (number)\nconst kjopt = false;   // sant/usant (boolean)\n\nconsole.log(\"2\" + 1);  // \"21\"\nconsole.log(2 + 1);    // 3",
+      "hl": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "regel": "Tekst står i fnutter. Tall og true/false står uten fnutter. Er en av sidene i + tekst, limer JavaScript dem sammen. Er begge tall, regner den.",
+      "huskeregel": "Fnutter = tekst, selv om det ser ut som et tall."
+    },
+    {
+      "id": "js-k3",
+      "tittel": "Mal-tekst: tekst med hull",
+      "ikon": "🧾",
+      "metafor": "Tenk på et skjema der det står «Hei, ____!». JavaScript fyller hullet for deg. Hullet lager du med dollartegn og krøllparenteser.",
+      "kode": "const navn = \"Mia\";\nconst alder = 25;\nconst tekst = `${navn} er ${alder} år`;\nconsole.log(tekst); // Mia er 25 år",
+      "hl": [
+        3
+      ],
+      "regel": "Bruk backticks (skråfnutter) i stedet for vanlige fnutter. På norsk tastatur: Shift + tasten til venstre for backspace, og så mellomrom. Inni dem lager ${ } et hull der du kan skrive en variabel eller litt JavaScript.",
+      "huskeregel": "Backticks + ${ } = tekst med hull."
+    },
+    {
+      "id": "js-k4",
+      "tittel": "En funksjon er en oppskrift",
+      "ikon": "🧇",
+      "metafor": "En vaffeloppskrift lager ingen vafler av seg selv. Å skrive funksjonen er å skrive oppskriften. Å kalle den med () er å faktisk steke vaflene, og du kan steke så mange ganger du vil.",
+      "kode": "function siHei() {\n  console.log(\"Hei!\");\n}\n\nsiHei(); // Hei!\nsiHei(); // Hei!",
+      "hl": [
+        1,
+        5,
+        6
+      ],
+      "regel": "function navn() { ... } lager funksjonen. navn() kaller den, altså kjører koden inni. Uten () skjer ingenting.",
+      "huskeregel": "Oppskrift først, () for å steke."
+    },
+    {
+      "id": "js-k5",
+      "tittel": "Parametre inn, return ut",
+      "ikon": "🥤",
+      "metafor": "En blender: du putter frukt inn, trykker på knappen og får smoothie ut. Frukten er parameteren, smoothien er det funksjonen returnerer.",
+      "kode": "function dobbel(tall) {\n  return tall * 2;\n}\n\nconst svar = dobbel(4);\nconsole.log(svar); // 8",
+      "hl": [
+        1,
+        2,
+        5
+      ],
+      "regel": "Parameteren (tall) er verdien funksjonen tar imot. return sender et svar tilbake til den som kalte funksjonen. Uten return blir svaret undefined. Koden etter return kjøres ikke.",
+      "huskeregel": "Inn gjennom (), ut gjennom return."
+    },
+    {
+      "id": "js-k6",
+      "tittel": "Pilfunksjoner",
+      "ikon": "🏹",
+      "metafor": "Samme oppskrift, bare skrevet kortere. Som å skrive «2 dl melk» i stedet for «to desiliter melk». I React ser du pilfunksjoner overalt.",
+      "kode": "const dobbel = (tall) => tall * 2;\n\nconst hilsen = (navn) => {\n  return `Hei, ${navn}!`;\n};\n\nconsole.log(dobbel(5)); // 10",
+      "hl": [
+        1,
+        3,
+        4
+      ],
+      "regel": "En pilfunksjon skrives (parametre) => svar. Står svaret rett etter pila, uten krøllparenteser, returneres det automatisk. Bruker du krøllparenteser, må du skrive return selv.",
+      "huskeregel": "Uten krøll: automatisk return. Med krøll: skriv return."
+    },
+    {
+      "id": "js-k7",
+      "tittel": "Gode navn",
+      "ikon": "📛",
+      "metafor": "Flytteesker merket «Kjøkken: glass» sparer deg for leting. En eske merket «ting» hjelper ingen, heller ikke deg selv om tre uker.",
+      "kode": "// ✗ Uklart\nconst x = 25;\nfunction f(a) {\n  return a * 365;\n}\n\n// ✓ Tydelig\nconst alder = 25;\nfunction alderIDager(alder) {\n  return alder * 365;\n}",
+      "hl": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "regel": "Gi variabler navn som sier hva de inneholder (alder, handleliste). Gi funksjoner et verb som sier hva de gjør (visMelding, hentVarer). Skriv camelCase: første ord med liten bokstav, hvert nye ord med stor.",
+      "huskeregel": "Navnet skal fortelle hva, ikke bare være kort."
+    },
+    {
+      "id": "js-k8",
+      "tittel": "Prettier og ESLint: ryddehjelpene",
+      "ikon": "🧹",
+      "metafor": "Prettier er som en venn som bretter alle klærne dine likt. ESLint er vennen som roper «du glemte nøklene!» før du går ut.",
+      "kode": "// Før Prettier\nconst navn='Ducky'\nfunction siHei( ){console.log(\"Hei \"+navn)}\n\n// Etter Prettier\nconst navn = \"Ducky\";\nfunction siHei() {\n  console.log(\"Hei \" + navn);\n}",
+      "hl": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "regel": "Prettier formaterer koden automatisk når du lagrer: innrykk, mellomrom, fnutter og semikolon. ESLint leser koden og varsler om mulige feil og dårlige vaner, som variabler du aldri bruker. Begge er utvidelser i VS Code.",
+      "huskeregel": "Prettier: hvordan koden ser ut. ESLint: om den kan ha feil."
+    }
+  ],
+  "leksjoner": [
+    {
+      "id": "js-t1",
+      "tittel": "Teori: Variabler og verdier",
+      "type": "teori",
+      "kort": [
+        "js-k1",
+        "js-k2",
+        "js-k3"
+      ]
+    },
+    {
+      "id": "js-l1",
+      "tittel": "Dine første variabler",
+      "type": "leksjon",
+      "kort": [
+        "js-k1",
+        "js-k2",
+        "js-k3"
+      ],
+      "oppgaver": [
+        "js-01",
+        "js-02",
+        "js-03",
+        "js-04",
+        "js-05",
+        "js-06",
+        "js-07",
+        "js-08",
+        "js-09",
+        "js-10",
+        "js-11"
+      ],
+      "vscode": "Lag filen variabler.js. Lag const navn og let poeng = 0. Øk poeng med 10, og skriv «Ducky har 10 poeng» i konsollen med en mal-tekst. Kjør filen med node variabler.js i terminalen i VS Code.",
+      "hoydepunkt": "const og let, forskjellen på tekst og tall, og mal-tekster med backticks"
+    },
+    {
+      "id": "js-t2",
+      "tittel": "Teori: Funksjoner",
+      "type": "teori",
+      "kort": [
+        "js-k4",
+        "js-k5",
+        "js-k6"
+      ]
+    },
+    {
+      "id": "js-l2",
+      "tittel": "Oppskrifter med inn og ut",
+      "type": "leksjon",
+      "kort": [
+        "js-k4",
+        "js-k5"
+      ],
+      "oppgaver": [
+        "js-12",
+        "js-13",
+        "js-14",
+        "js-15",
+        "js-16",
+        "js-17",
+        "js-18",
+        "js-19",
+        "js-20"
+      ],
+      "vscode": "Lag funksjonen medMoms(pris) som returnerer prisen med 25 % moms. Skriv ut medMoms(100) og medMoms(80) med console.log. Fikk du 125 og 100?",
+      "hoydepunkt": "å lage og kalle funksjoner, og å sende verdier inn med parametre og ut med return"
+    },
+    {
+      "id": "js-kiste1",
+      "tittel": "Kiste",
+      "type": "kiste",
+      "kiste": "mellom"
+    },
+    {
+      "id": "js-l3",
+      "tittel": "Pilfunksjoner",
+      "type": "leksjon",
+      "kort": [
+        "js-k6"
+      ],
+      "oppgaver": [
+        "js-21",
+        "js-22",
+        "js-23",
+        "js-24",
+        "js-25",
+        "js-26"
+      ],
+      "vscode": "Skriv om medMoms til en pilfunksjon uten krøllparenteser. Sjekk at du får de samme svarene som før.",
+      "hoydepunkt": "å skrive pilfunksjoner, og når de trenger return"
+    },
+    {
+      "id": "js-t3",
+      "tittel": "Teori: Ryddig kode",
+      "type": "teori",
+      "kort": [
+        "js-k7",
+        "js-k8"
+      ]
+    },
+    {
+      "id": "js-l4",
+      "tittel": "Gode navn og ryddehjelp",
+      "type": "leksjon",
+      "kort": [
+        "js-k7",
+        "js-k8"
+      ],
+      "oppgaver": [
+        "js-27",
+        "js-28",
+        "js-29",
+        "js-30",
+        "js-31",
+        "js-32",
+        "js-33"
+      ],
+      "vscode": "Installer utvidelsene Prettier og ESLint i VS Code. Slå på «Format On Save» i innstillingene. Skriv litt rotete kode i en fil og lagre. Ryddet Prettier opp? (ESLint begynner å varsle når prosjektet har et ESLint-oppsett, slik Vite-prosjektet i uke 2 har.)",
+      "hoydepunkt": "gode navn med camelCase, og hvordan Prettier og ESLint holder koden ryddig"
+    },
+    {
+      "id": "js-kiste2",
+      "tittel": "Kiste",
+      "type": "kiste",
+      "kiste": "stor"
+    },
+    {
+      "id": "js-prove",
+      "tittel": "Temaprøve: Variabler og funksjoner",
+      "type": "temaprove",
+      "kort": [],
+      "antall": 10,
+      "oppgaver": "alle",
+      "vscode": "Lag en liten fil som bruker alt: const og let, en mal-tekst, en vanlig funksjon med return og en pilfunksjon. Gi alt gode navn, og kjør filen med node.",
+      "hoydepunkt": "variabler, typer, mal-tekster, funksjoner, pilfunksjoner og ryddig kode"
+    }
+  ],
+  "oppgaver": [
+    {
+      "id": "js-01",
+      "type": "flervalg",
+      "kort": "js-k1",
+      "sporsmal": "Hva er forskjellen på const og let?",
+      "valg": [
+        "En const kan ikke få ny verdi, en let kan det",
+        "let er for tekst, const er for tall",
+        "const er raskere, ellers er de like",
+        "Det er ingen forskjell"
+      ],
+      "riktig": 0,
+      "forklaring": "Med const låser du verdien i boksen. Med let kan du legge en ny verdi i boksen senere, som poeng = 10."
+    },
+    {
+      "id": "js-02",
+      "type": "forutsi",
+      "kort": "js-k1",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "let poeng = 5;\npoeng = poeng + 3;\nconsole.log(poeng);",
+      "valg": [
+        "8",
+        "5",
+        "53",
+        "poeng + 3"
+      ],
+      "riktig": 0,
+      "forklaring": "poeng starter på 5. Linje 2 regner ut 5 + 3 og legger 8 i boksen. Begge er tall, så + regner."
+    },
+    {
+      "id": "js-03",
+      "type": "finn-feilen",
+      "kort": "js-k1",
+      "sporsmal": "Poengene skal kunne øke, men linje 3 gir feilen «Assignment to constant variable». Trykk på linjen du må endre.",
+      "kode": "const navn = \"Ducky\";\nconst poeng = 0;\npoeng = 10;\nconsole.log(navn, poeng);",
+      "feilLinje": 2,
+      "forklaring": "poeng er laget med const, så den kan ikke få ny verdi. Skriv let poeng = 0; på linje 2.",
+      "hint": "Hvilken av variablene skal kunne endres?"
+    },
+    {
+      "id": "js-04",
+      "type": "fyll-inn",
+      "kort": "js-k1",
+      "sporsmal": "Fyll inn: navnet skal aldri byttes, men antall skal kunne endres.",
+      "kode": "___ navn = \"Ducky\";\n___ antall = 0;\nantall = antall + 1;",
+      "svar": [
+        "const",
+        "let"
+      ],
+      "bank": [
+        "const",
+        "let",
+        "var",
+        "function"
+      ],
+      "forklaring": "navn endres aldri, så const. antall får ny verdi på linje 3, så den må være let."
+    },
+    {
+      "id": "js-05",
+      "type": "flervalg",
+      "kort": "js-k2",
+      "sporsmal": "Hvilken type er verdien \"42\", med fnutter?",
+      "valg": [
+        "Tekst (string)",
+        "Tall (number)",
+        "Sant/usant (boolean)",
+        "En liste"
+      ],
+      "riktig": 0,
+      "forklaring": "Alt i fnutter er tekst, også om det bare er sifre. Uten fnutter, 42, er det et tall."
+    },
+    {
+      "id": "js-06",
+      "type": "forutsi",
+      "kort": "js-k2",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "console.log(\"2\" + 2);\nconsole.log(2 + 2);",
+      "valg": [
+        "22\n4",
+        "4\n4",
+        "22\n22",
+        "4\n22"
+      ],
+      "riktig": 0,
+      "forklaring": "Når en av sidene i + er tekst, limer JavaScript sammen: \"2\" + 2 blir \"22\". To tall legges sammen til 4."
+    },
+    {
+      "id": "js-07",
+      "type": "dra-slipp",
+      "kort": "js-k2",
+      "sporsmal": "Lag tre variabler i denne rekkefølgen: en tekst, et tall og en sant/usant. To biter er feller.",
+      "biter": [
+        "const vare = \"melk\";",
+        "const antall = 2;",
+        "const kjopt = false;"
+      ],
+      "ekstra": [
+        "const antall = \"2\";",
+        "const kjopt = \"false\";"
+      ],
+      "forklaring": "Tall og true/false skrives uten fnutter. Med fnutter blir de tekst, og \"false\" regnes til og med som sant."
+    },
+    {
+      "id": "js-08",
+      "type": "flervalg",
+      "kort": "js-k3",
+      "kodevalg": true,
+      "sporsmal": "Hvilken linje gir teksten «Hei, Mia!» når navn er \"Mia\"?",
+      "valg": [
+        "`Hei, ${navn}!`",
+        "\"Hei, ${navn}!\"",
+        "`Hei, navn!`",
+        "'Hei, ' + {navn} + '!'"
+      ],
+      "riktig": 0,
+      "forklaring": "Bare backticks gjør ${ } om til et hull. I vanlige fnutter blir ${navn} skrevet ut som vanlig tekst."
+    },
+    {
+      "id": "js-09",
+      "type": "forutsi",
+      "kort": "js-k3",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const navn = \"Mia\";\nconst alder = 25;\nconsole.log(`${navn} er ${alder + 1} neste år`);",
+      "valg": [
+        "Mia er 26 neste år",
+        "Mia er 251 neste år",
+        "${navn} er ${alder + 1} neste år",
+        "Mia er 25 + 1 neste år"
+      ],
+      "riktig": 0,
+      "forklaring": "Inni ${ } kan du skrive litt JavaScript. alder er et tall, så alder + 1 blir 26."
+    },
+    {
+      "id": "js-10",
+      "type": "fyll-inn",
+      "kort": "js-k3",
+      "sporsmal": "Fyll inn så teksten blir «Ducky har 3 brødsmuler».",
+      "kode": "const antall = 3;\nconst tekst = `Ducky har ${___} brødsmuler`;",
+      "svar": [
+        "antall"
+      ],
+      "bank": [
+        "antall",
+        "\"antall\"",
+        "tekst",
+        "3 + antall"
+      ],
+      "forklaring": "Inni ${ } skriver du variabelnavnet uten fnutter. \"antall\" i fnutter ville skrevet ordet antall."
+    },
+    {
+      "id": "js-11",
+      "type": "forklar-ducky",
+      "kort": "js-k1",
+      "sporsmal": "Forklar for Ducky: hva er en variabel, og når bruker du const og let?",
+      "punkter": [
+        "En variabel er et navn på en verdi, som en boks med navnelapp",
+        "const brukes når verdien ikke skal byttes",
+        "let brukes når verdien skal kunne endres",
+        "Bruk const som standard"
+      ],
+      "modellsvar": "En variabel er et navn jeg gir en verdi, som en boks med lapp på. Jeg bruker const som standard, fordi verdien da ikke kan byttes ved et uhell. Trenger jeg å endre verdien senere, som en poengsum, bruker jeg let."
+    },
+    {
+      "id": "js-12",
+      "type": "flervalg",
+      "kort": "js-k4",
+      "sporsmal": "Hva skjer når denne koden kjører?",
+      "kode": "function siHei() {\n  console.log(\"Hei!\");\n}",
+      "valg": [
+        "Ingenting skrives, funksjonen er bare laget",
+        "«Hei!» skrives én gang",
+        "«Hei!» skrives om og om igjen",
+        "Koden krasjer"
+      ],
+      "riktig": 0,
+      "forklaring": "Å skrive funksjonen er å skrive oppskriften. Den kjører først når noen kaller den med siHei()."
+    },
+    {
+      "id": "js-13",
+      "type": "forutsi",
+      "kort": "js-k4",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "function kvakk() {\n  console.log(\"Kvakk!\");\n}\n\nkvakk();\nkvakk();",
+      "valg": [
+        "Kvakk!\nKvakk!",
+        "Kvakk!",
+        "(ingenting)",
+        "kvakk()\nkvakk()"
+      ],
+      "riktig": 0,
+      "forklaring": "Funksjonen kalles to ganger, på linje 5 og 6. Hver gang kjøres koden inni."
+    },
+    {
+      "id": "js-14",
+      "type": "flervalg",
+      "kort": "js-k5",
+      "sporsmal": "Hva er parameteren i denne funksjonen?",
+      "kode": "function hilsen(navn) {\n  return `Hei, ${navn}!`;\n}",
+      "valg": [
+        "navn, verdien funksjonen tar imot",
+        "hilsen, navnet på funksjonen",
+        "Teksten funksjonen returnerer",
+        "Den har ingen parameter"
+      ],
+      "riktig": 0,
+      "forklaring": "Parameteren står i parentesene når du lager funksjonen. Den er som et tomt felt som fylles når noen kaller hilsen(\"Mia\")."
+    },
+    {
+      "id": "js-15",
+      "type": "finn-feilen",
+      "kort": "js-k5",
+      "sporsmal": "svar skal bli 5, men blir undefined. Trykk på linjen med feilen.",
+      "kode": "function leggSammen(a, b) {\n  console.log(a + b);\n}\n\nconst svar = leggSammen(2, 3);\nconsole.log(svar); // undefined",
+      "feilLinje": 2,
+      "forklaring": "console.log skriver bare i konsollen. For å gi svaret tilbake må linje 2 være return a + b;.",
+      "hint": "Hva er forskjellen på å vise et svar og å gi det tilbake?"
+    },
+    {
+      "id": "js-16",
+      "type": "fyll-inn",
+      "kort": "js-k5",
+      "sporsmal": "Fyll inn så funksjonen gir tilbake tallet ganget med seg selv.",
+      "kode": "function kvadrat(tall) {\n  ___ tall * tall;\n}",
+      "svar": [
+        "return"
+      ],
+      "bank": [
+        "return",
+        "console.log",
+        "const",
+        "function"
+      ],
+      "forklaring": "return sender svaret tilbake til den som kalte funksjonen. kvadrat(3) gir da 9."
+    },
+    {
+      "id": "js-17",
+      "type": "forutsi",
+      "kort": "js-k5",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "function hilsen(navn) {\n  return `Hei, ${navn}!`;\n}\n\nconsole.log(hilsen(\"Ola\"));",
+      "valg": [
+        "Hei, Ola!",
+        "Hei, navn!",
+        "Hei, ${navn}!",
+        "undefined"
+      ],
+      "riktig": 0,
+      "forklaring": "\"Ola\" havner i parameteren navn. Funksjonen returnerer mal-teksten, og console.log skriver den ut."
+    },
+    {
+      "id": "js-18",
+      "type": "dra-slipp",
+      "kort": "js-k5",
+      "sporsmal": "Bygg en funksjon som tar imot pris og returnerer prisen med 25 % moms. Én bit er en felle.",
+      "biter": [
+        "function medMoms(pris) {",
+        "return pris * 1.25;",
+        "}"
+      ],
+      "ekstra": [
+        "console.log(pris * 1.25);"
+      ],
+      "forklaring": "return gir svaret tilbake, så du kan bruke det videre: const total = medMoms(100);. console.log viser det bare."
+    },
+    {
+      "id": "js-19",
+      "type": "forutsi",
+      "kort": "js-k5",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "function test() {\n  return \"A\";\n  console.log(\"B\");\n}\n\nconsole.log(test());",
+      "valg": [
+        "A",
+        "B",
+        "A\nB",
+        "undefined"
+      ],
+      "riktig": 0,
+      "forklaring": "return avslutter funksjonen med en gang. Linje 3 kjøres aldri.",
+      "hint": "Hva skjer med koden som står etter return?"
+    },
+    {
+      "id": "js-20",
+      "type": "forklar-ducky",
+      "kort": "js-k4",
+      "sporsmal": "Forklar for Ducky: hva er forskjellen på å lage en funksjon og å kalle den?",
+      "punkter": [
+        "Å lage den er som å skrive en oppskrift",
+        "Ingenting skjer før funksjonen kalles",
+        "Du kaller den med navnet og ()",
+        "Du kan kalle den mange ganger"
+      ],
+      "modellsvar": "Når jeg lager en funksjon, skriver jeg bare oppskriften. Ingenting skjer før jeg kaller den med navnet og (), for eksempel siHei(). Da kjøres koden inni, og jeg kan kalle den så mange ganger jeg vil."
+    },
+    {
+      "id": "js-21",
+      "type": "flervalg",
+      "kort": "js-k6",
+      "kodevalg": true,
+      "sporsmal": "Hvilken pilfunksjon gjør det samme som function dobbel(t) { return t * 2; }?",
+      "valg": [
+        "const dobbel = (t) => t * 2;",
+        "const dobbel = (t) => { t * 2 };",
+        "const dobbel => (t) t * 2;",
+        "const dobbel = t * 2 =>;"
+      ],
+      "riktig": 0,
+      "forklaring": "Uten krøllparenteser returneres t * 2 automatisk. Med { } og uten return blir svaret undefined."
+    },
+    {
+      "id": "js-22",
+      "type": "forutsi",
+      "kort": "js-k6",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const pluss = (a, b) => {\n  a + b;\n};\n\nconsole.log(pluss(2, 3));",
+      "valg": [
+        "undefined",
+        "5",
+        "23",
+        "a + b"
+      ],
+      "riktig": 0,
+      "forklaring": "Funksjonen har krøllparenteser, men ingen return. Da gir den tilbake undefined.",
+      "hint": "Har funksjonen krøllparenteser? Står det return?"
+    },
+    {
+      "id": "js-23",
+      "type": "fyll-inn",
+      "kort": "js-k6",
+      "sporsmal": "Fyll inn så halv(10) gir 5.",
+      "kode": "const halv = (tall) ___ tall / 2;",
+      "svar": [
+        "=>"
+      ],
+      "bank": [
+        "=>",
+        "=",
+        "->",
+        "{"
+      ],
+      "forklaring": "Pila => skiller parametrene fra svaret. Uten krøllparenteser returneres tall / 2 automatisk."
+    },
+    {
+      "id": "js-24",
+      "type": "finn-feilen",
+      "kort": "js-k6",
+      "sporsmal": "hilsen(\"Mia\") gir undefined. Trykk på linjen med feilen.",
+      "kode": "const hilsen = (navn) => {\n  `Hei, ${navn}!`;\n};\n\nconsole.log(hilsen(\"Mia\"));",
+      "feilLinje": 2,
+      "forklaring": "Med krøllparenteser må du skrive return selv. Skriv return foran teksten på linje 2, eller fjern krøllparentesene."
+    },
+    {
+      "id": "js-25",
+      "type": "dra-slipp",
+      "kort": "js-k6",
+      "sporsmal": "Skriv en pilfunksjon med krøllparenteser som legger 1 til et tall. Én bit er en felle.",
+      "biter": [
+        "const plussEn = (tall) => {",
+        "return tall + 1;",
+        "};"
+      ],
+      "ekstra": [
+        "tall + 1;"
+      ],
+      "forklaring": "Med krøllparenteser trenger du return. Kortversjonen er const plussEn = (tall) => tall + 1;"
+    },
+    {
+      "id": "js-26",
+      "type": "forklar-ducky",
+      "kort": "js-k6",
+      "sporsmal": "Forklar for Ducky: når trenger en pilfunksjon return?",
+      "punkter": [
+        "Uten krøllparenteser returneres svaret automatisk",
+        "Med krøllparenteser må du skrive return selv",
+        "Glemmer du return, blir svaret undefined"
+      ],
+      "modellsvar": "Skriver jeg svaret rett etter pila, uten krøllparenteser, returneres det av seg selv. Bruker jeg krøllparenteser, for eksempel fordi jeg trenger flere linjer, må jeg skrive return. Ellers får jeg undefined."
+    },
+    {
+      "id": "js-27",
+      "type": "flervalg",
+      "kort": "js-k7",
+      "kodevalg": true,
+      "sporsmal": "Hvilket navn er best for en liste med handlevarer?",
+      "valg": [
+        "handleliste",
+        "x",
+        "liste1",
+        "data"
+      ],
+      "riktig": 0,
+      "forklaring": "handleliste sier nøyaktig hva som ligger der. x, liste1 og data tvinger leseren til å lete i koden."
+    },
+    {
+      "id": "js-28",
+      "type": "flervalg",
+      "kort": "js-k7",
+      "kodevalg": true,
+      "sporsmal": "Hvilket funksjonsnavn følger vanlig JavaScript-stil?",
+      "valg": [
+        "visMelding",
+        "VisMelding",
+        "vis_melding",
+        "melding"
+      ],
+      "riktig": 0,
+      "forklaring": "Funksjoner får et verb (vis, hent, lagre) og camelCase. Stor forbokstav, som VisMelding, bruker vi til komponenter i React. melding mangler verbet."
+    },
+    {
+      "id": "js-29",
+      "type": "finn-feilen",
+      "kort": "js-k7",
+      "sporsmal": "Koden virker, men ett navn gjør den vanskelig å forstå. Trykk på linjen der det uklare navnet lages.",
+      "kode": "const alder = 25;\nconst d = alder * 365;\nconsole.log(d);",
+      "feilLinje": 2,
+      "forklaring": "d sier ingenting. Kall den heller dagerGammel eller alderIDager, så skjønner du koden uten å regne den ut."
+    },
+    {
+      "id": "js-30",
+      "type": "dra-slipp",
+      "kort": "js-k7",
+      "sporsmal": "Bygg en funksjon med tydelige navn som regner ut alder i dager. To biter er feller.",
+      "biter": [
+        "function alderIDager(alder) {",
+        "return alder * 365;",
+        "}"
+      ],
+      "ekstra": [
+        "function f(a) {",
+        "return a * 365;"
+      ],
+      "forklaring": "Funksjonen og parameteren får navn som forteller hva de er. Da trenger du ingen kommentar for å forstå den."
+    },
+    {
+      "id": "js-31",
+      "type": "flervalg",
+      "kort": "js-k8",
+      "sporsmal": "Hva gjør Prettier?",
+      "valg": [
+        "Formaterer koden automatisk: innrykk, mellomrom, fnutter og linjeskift",
+        "Finner logiske feil og ubrukte variabler",
+        "Gjør koden raskere å kjøre",
+        "Oversetter feilmeldinger til norsk"
+      ],
+      "riktig": 0,
+      "forklaring": "Prettier bryr seg bare om hvordan koden ser ut. Det er ESLint som leter etter mulige feil."
+    },
+    {
+      "id": "js-32",
+      "type": "flervalg",
+      "kort": "js-k8",
+      "sporsmal": "ESLint lager en strek under en variabel og skriver «'gammel' is assigned a value but never used». Hva betyr det?",
+      "valg": [
+        "Variabelen lages, men brukes aldri",
+        "Variabelnavnet er for kort",
+        "Verdien er ugyldig",
+        "Du må bytte const med let"
+      ],
+      "riktig": 0,
+      "forklaring": "Regelen no-unused-vars varsler om variabler du aldri bruker. Slett den, eller ta den i bruk."
+    },
+    {
+      "id": "js-33",
+      "type": "forklar-ducky",
+      "kort": "js-k8",
+      "sporsmal": "Forklar for Ducky: hva er forskjellen på Prettier og ESLint?",
+      "punkter": [
+        "Prettier ordner hvordan koden ser ut (formatering)",
+        "ESLint varsler om mulige feil og dårlige vaner",
+        "Begge kan kjøre automatisk i VS Code"
+      ],
+      "modellsvar": "Prettier rydder utseendet: innrykk, mellomrom og fnutter, gjerne hver gang jeg lagrer. ESLint leser koden og sier fra om ting som kan være feil, som en variabel jeg aldri bruker. Begge er utvidelser i VS Code."
+    }
+  ]
+}

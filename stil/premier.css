@@ -1,0 +1,46 @@
+/* Premier: dagsmål, fliser, butikk, samling og innstillinger */
+.malrad{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;width:100%;text-align:start;padding:8px 12px;border-radius:16px;border:2px solid var(--linje);background:var(--kort);color:var(--ink);min-height:72px}
+.malrad img{width:64px;height:58px;object-fit:contain}
+.malrad .bar{height:8px;border-radius:9px;background:var(--linje);overflow:hidden}.malrad .bar i{display:block;height:100%;background:var(--react)}
+.malrad.hoved{background:var(--html-s)}
+.malrad.klar{border:2.5px solid var(--strek);background:var(--js-s);box-shadow:var(--skygge)}
+.malrad.klar img{animation:vipp 1.4s ease-in-out infinite}
+.malrad.hentet{opacity:.7}
+.fliser{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.flis{display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 8px;border-radius:18px;border:2.5px solid var(--strek);background:var(--kort);color:var(--ink);text-decoration:none;box-shadow:var(--skygge)}
+.flis .stor-emo{font-size:48px;line-height:64px}
+.flis.jul{background:light-dark(#DDF5EF,#173A35)}
+
+/* eldre dagsmål-ruter */
+.mal span{overflow-wrap:anywhere;hyphens:auto}
+.mal-rad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mal{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 10px;border-radius:16px;border:2px solid var(--linje);background:var(--kort);text-align:center;font-size:12.5px;line-height:1.2;font-weight:800;color:var(--ink)}
+.mal img{width:58px;height:52px;object-fit:contain}
+.mal .bar{width:80%;height:7px;border-radius:9px;background:var(--linje);overflow:hidden}
+.mal .bar i{display:block;height:100%;background:var(--react)}
+.mal.klar{border-color:var(--strek);background:var(--js-s);box-shadow:var(--skygge)}
+.mal.klar img{animation:vipp 1.4s ease-in-out infinite}
+.mal.hentet{opacity:.7}
+.mal.hoved{background:var(--html-s)}
+@keyframes vipp{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(0)}}
+
+/* butikk */
+.rutenett{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.vare{display:grid;gap:6px;justify-items:center;text-align:center;padding:12px 8px;border-radius:18px;border:2px solid var(--linje);background:var(--kort)}
+.vare .forhand{width:110px;display:block}
+.vare .stor-emo{font-size:56px;line-height:96px;height:96px}
+.vare.pa{border-color:var(--strek);background:var(--html-s)}
+
+/* samling */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.badge{display:grid;justify-items:center;text-align:center;gap:2px;font-size:13px;font-weight:800;background:none;border:0;color:var(--ink);padding:4px}
+.badge .bilde{width:96px;height:106px;position:relative}
+.badge .bilde svg,.badge .bilde img{width:100%;height:100%}
+.badge.laast .bilde{filter:grayscale(1);opacity:.35}
+.stempler{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.stempel{display:grid;justify-items:center}
+.stempel svg,.stempel img{width:92px;height:112px}
+.stempel.laast{filter:grayscale(1);opacity:.3}
+.innst{display:grid;gap:8px}
+
+@media(max-width:380px){.mal{font-size:11.5px}.mal img{width:46px;height:42px}.hjem-topp{grid-template-columns:96px 1fr}.hjem-topp:has(>.prat){grid-template-columns:1fr 96px}}

@@ -1,0 +1,53 @@
+{
+  "_info": "Alt om Ducky: bilder per humør, vekst, og replikker. {navn} byttes med brukerens navn, {n} med et tall.",
+  "personlighet": "Nerdete og nysgjerrig, varm, glad i dårlige ordspill, stolt av sløyfa si, brenner for tilgjengelighet (a11y), elsker brødsmuler og er en ekte gummiand: «forklar det for meg».",
+  "hjerter": {
+    "_info": "Et farget hjerte legges innimellom på slutten av en støttende replikk. Maks ett om gangen. sjanse = hvor ofte (0.33 = omtrent hver tredje).",
+    "sett": ["🤍", "❤️", "🧡", "💛", "💚", "🩵", "💙", "💜", "🩷", "🤎"],
+    "sjanse": 0.33,
+    "gjelder": ["riktig", "feil", "rad", "okt-start", "okt-slutt", "hjem-morgen", "hjem-dag", "hjem-kveld", "hjem-ferdig", "hjem-tilbake", "bak-skjema", "forklar"]
+  },
+  "humor": {
+    "glad": "assets/ducky/uttrykk/ducky-glad.svg",
+    "jubler": "assets/ducky/uttrykk/ducky-jubler.svg",
+    "tenker": "assets/ducky/uttrykk/ducky-tenker.svg",
+    "hint": "assets/ducky/uttrykk/ducky-hint.svg",
+    "lei-seg": "assets/ducky/uttrykk/ducky-lei-seg.svg",
+    "forklar": "assets/ducky/uttrykk/ducky-forklar-for-meg.svg",
+    "sovnig": "assets/ducky/uttrykk/ducky-sovnig.svg",
+    "gar": "assets/ducky/uttrykk/ducky-gar.svg",
+    "svommer": "assets/ducky/uttrykk/ducky-svommer.svg"
+  },
+  "antrekkPa": ["glad", "tenker", "hint", "forklar", "lei-seg", "sovnig"],
+  "medAntrekk": { "_info": "Uttrykk som byttes ut når Ducky har på seg et antrekk, fordi antrekket dekker noe i bildet.", "forklar": "glad" },
+  "vekst": [
+    { "id": "andunge", "navn": "Andunge", "fraXp": 0, "bilde": "assets/ducky/vekst/ducky-andunge.svg" },
+    { "id": "and", "navn": "Ducky", "fraXp": 100, "bilde": null },
+    { "id": "senior", "navn": "Senior-and", "fraXp": 5000, "bilde": "assets/ducky/vekst/ducky-senior-and.svg" }
+  ],
+  "replikker": {
+    "hjem-morgen": ["God morgen! Jeg har varmet opp gummiand-hjernen min. Klar for props?", "Morn! Kaffe til deg, brødsmuler til meg. Så koder vi!"],
+    "hjem-dag": ["Hei igjen! Én liten økt, så er dagsmålet i boks.", "Jeg har pusset sløyfa (eller drømt om en). Skal vi øve?"],
+    "hjem-kveld": ["Kveldsøkt? Jeg er litt søvnig, men aldri for søvnig for React.", "En rolig økt før leggetid gjør underverker for hukommelsen."],
+    "hjem-ferdig": ["Dagsmålet er nådd! Jeg er så stolt at fjærene står rett ut.", "Alt i boks i dag. Resten er bonus, og bonus er brødsmuler for sjela."],
+    "hjem-tilbake": ["Der er du! Jeg har ventet ved dammen. Null stress, vi tar det rolig og fortsetter der vi slapp.", "Velkommen tilbake! Pauser er lov. Hjernen din har jobbet i bakgrunnen."],
+    "riktig": ["Riktig! Kvakk-tastisk!", "Ja! Det der var props-fesjonelt.", "Riktig! Jeg vifter med vingene av glede.", "Helt riktig. Du snakker flytende React!", "Yes! Den satt som en sløyfe."],
+    "feil": ["Nesten! Se på forklaringen, så tar vi den igjen om litt.", "Ikke helt, men nå vet hjernen din hvor fella er.", "Oi, den lurte deg. Den kommer tilbake snart, og da tar du den!", "Feil er bare data. Vi debugger sammen."],
+    "hint": ["Psst! Se godt på krøllparentesene.", "Tips: hva sender forelderen, og hva tar barnet imot?"],
+    "rad": ["{n} på rad! Er du sikker på at du ikke er en senior-and?", "{n} riktige på rad! Jeg må sette meg ned."],
+    "okt-start": ["Én ting om gangen. Jeg er rett her.", "Fokusmodus på. Jeg holder nebbet lukket til du trenger meg."],
+    "okt-slutt": ["Økt ferdig! Hjernen din har nettopp bygd nye koblinger.", "Ferdig! Det fortjener en brødsmule. Eller tre."],
+    "forklar": ["Forklar det for meg som om jeg er en and. Det er jeg jo.", "Jeg er klar! Fortell meg det med dine egne ord."],
+    "bak-skjema": ["Du er litt bak i kalenderen, og det er helt greit. Du kan ta igjen luker når du vil.", "Ingen straff her! Hver økt teller, uansett når den skjer."],
+    "a11y": ["Visste du at alt-tekst er som brødsmuler for skjermlesere? Små, men livsviktige!"],
+    "butikk": ["Åh, sløyfer! Jeg har alltid drømt om en rosa en.", "Shopping med brødsmuler er den beste valutaen."]
+  },
+  "kodefakta": [
+    "React ble først laget hos Facebook i 2011 og ble åpen kildekode i 2013.",
+    "JSX er ikke HTML. Det blir til vanlige JavaScript-kall før nettleseren ser det.",
+    "En komponent som starter med liten bokstav blir tolket som en HTML-tagg. Derfor heter komponenter Knapp, ikke knapp.",
+    "props er bare et vanlig JavaScript-objekt. Du kan console.log(props) og se hva som ligger der.",
+    "I JSX heter class className, fordi class er et reservert ord i JavaScript.",
+    "aria-label i JSX skrives akkurat som i HTML, med bindestrek. Det er et av få unntak fra camelCase."
+  ]
+}

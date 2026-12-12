@@ -1,0 +1,667 @@
+{
+  "id": "js-lister",
+  "navn": "Arrays og objekter",
+  "farge": "js",
+  "ikon": "🗂️",
+  "kort": [
+    {
+      "id": "li-k1",
+      "tittel": "En array er en eggekartong",
+      "ikon": "🥚",
+      "metafor": "En eggekartong har plasser på rad, og hver plass har et nummer. Programmerere begynner å telle på 0, så det første egget ligger på plass 0.",
+      "kode": "const frukt = [\"eple\", \"banan\", \"kiwi\"];\n\nconsole.log(frukt[0]);     // eple\nconsole.log(frukt[2]);     // kiwi\nconsole.log(frukt.length); // 3",
+      "hl": [
+        1,
+        3,
+        5
+      ],
+      "regel": "En array (liste) skrives med hakeparenteser og komma mellom elementene. Du henter et element med plassnummeret: frukt[0]. .length gir antall elementer. En plass som ikke finnes gir undefined.",
+      "huskeregel": "Første plass er 0, ikke 1."
+    },
+    {
+      "id": "li-k2",
+      "tittel": "Et objekt er et ID-kort",
+      "ikon": "🪪",
+      "metafor": "Et ID-kort har felt med navn: Navn, Fødselsår, Hårfarge. Et objekt samler alt om én ting på samme måte, med feltnavn i stedet for plassnummer.",
+      "kode": "const ducky = {\n  navn: \"Ducky\",\n  alder: 2,\n  kanSvomme: true,\n};\n\nconsole.log(ducky.navn); // Ducky",
+      "hl": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "regel": "Et objekt skrives med krøllparenteser og nøkkel: verdi, med komma mellom. Du henter en verdi med punktum: ducky.navn. Et felt som ikke finnes gir undefined.",
+      "huskeregel": "Array = plassnummer. Objekt = feltnavn."
+    },
+    {
+      "id": "li-k3",
+      "tittel": "Arrays med objekter",
+      "ikon": "📇",
+      "metafor": "En kortstokk med ID-kort: først finner du riktig kort i bunken (plassen), så leser du feltet på kortet. Data fra nettet ser nesten alltid slik ut.",
+      "kode": "const venner = [\n  { navn: \"Mia\", alder: 25 },\n  { navn: \"Ola\", alder: 31 },\n];\n\nconsole.log(venner[1].navn); // Ola",
+      "hl": [
+        2,
+        3,
+        6
+      ],
+      "regel": "En array kan inneholde objekter. Hent først plassen med [1], og så feltet med .navn. Dette mønsteret bruker du hele tiden i React.",
+      "huskeregel": "Først hvilken (plass), så hva (felt)."
+    },
+    {
+      "id": "li-k4",
+      "tittel": "Pakk ut med destrukturering",
+      "ikon": "🎁",
+      "metafor": "Du åpner gaveposen og tar ut de tingene du trenger med en gang, så slipper du å si «posen sin navn» hver gang.",
+      "kode": "const ducky = { navn: \"Ducky\", alder: 2 };\n\nconst { navn, alder } = ducky;\nconsole.log(navn);  // Ducky\nconsole.log(alder); // 2",
+      "hl": [
+        3
+      ],
+      "regel": "Med { navn, alder } = ducky lager du variablene navn og alder med verdiene fra objektet. Navnene i krøllparentesene må være like feltnavnene. Det er akkurat dette React gjør med props.",
+      "huskeregel": "{ } på venstre side = pakk ut."
+    },
+    {
+      "id": "li-k5",
+      "tittel": "map: samlebåndet",
+      "ikon": "🏭",
+      "metafor": "På et samlebånd går hvert eple gjennom en maskin og kommer ut som eplejuice. Like mange inn som ut, men hver ting er forvandlet. Eplene på lageret er urørt.",
+      "kode": "const tall = [1, 2, 3];\nconst doble = tall.map((t) => t * 2);\n\nconsole.log(doble); // [2, 4, 6]\nconsole.log(tall);  // [1, 2, 3]",
+      "hl": [
+        2,
+        4,
+        5
+      ],
+      "regel": "map kjører en funksjon på hvert element og lager en ny array med svarene. Den nye har like mange elementer. Den gamle er uendret. Funksjonen må returnere noe, ellers får du undefined på hver plass.",
+      "huskeregel": "map = forvandle alle. Like mange ut som inn."
+    },
+    {
+      "id": "li-k6",
+      "tittel": "filter: dørvakten",
+      "ikon": "🚪",
+      "metafor": "En dørvakt sjekker hver gjest: er du 18? Da slipper du inn. Køen ut kan bli kortere enn køen inn, men ingen blir forandret.",
+      "kode": "const aldre = [12, 18, 25, 9];\nconst voksne = aldre.filter((a) => a >= 18);\n\nconsole.log(voksne); // [18, 25]\nconsole.log(aldre);  // [12, 18, 25, 9]",
+      "hl": [
+        2,
+        4
+      ],
+      "regel": "filter kjører en funksjon på hvert element og beholder bare dem der svaret er true. Den nye arrayen kan bli kortere. Den gamle er uendret.",
+      "huskeregel": "filter = slipp inn noen. Kan bli færre."
+    }
+  ],
+  "leksjoner": [
+    {
+      "id": "li-t1",
+      "tittel": "Teori: Arrays og objekter",
+      "type": "teori",
+      "kort": [
+        "li-k1",
+        "li-k2"
+      ]
+    },
+    {
+      "id": "li-l1",
+      "tittel": "Eggekartong og ID-kort",
+      "type": "leksjon",
+      "kort": [
+        "li-k1",
+        "li-k2"
+      ],
+      "oppgaver": [
+        "li-01",
+        "li-02",
+        "li-03",
+        "li-04",
+        "li-05",
+        "li-06",
+        "li-07",
+        "li-08",
+        "li-09"
+      ],
+      "vscode": "Lag filen data.js med en array med tre favorittmatretter og et objekt om deg selv (navn, by, favorittfarge). Skriv ut den andre matretten og byen din med console.log.",
+      "hoydepunkt": "arrays med plassnummer fra 0, og objekter med feltnavn"
+    },
+    {
+      "id": "li-t2",
+      "tittel": "Teori: Arrays med objekter og utpakking",
+      "type": "teori",
+      "kort": [
+        "li-k3",
+        "li-k4"
+      ]
+    },
+    {
+      "id": "li-l2",
+      "tittel": "Data slik den kommer fra nettet",
+      "type": "leksjon",
+      "kort": [
+        "li-k3",
+        "li-k4"
+      ],
+      "oppgaver": [
+        "li-10",
+        "li-11",
+        "li-12",
+        "li-13",
+        "li-14",
+        "li-15",
+        "li-16",
+        "li-17"
+      ],
+      "vscode": "Lag en array med tre venner som objekter (navn og alder). Skriv ut navnet til den siste med venner[venner.length - 1].navn. Pakk ut navn og alder fra den første med destrukturering.",
+      "hoydepunkt": "arrays med objekter, og å pakke ut felt med destrukturering"
+    },
+    {
+      "id": "li-kiste1",
+      "tittel": "Kiste",
+      "type": "kiste",
+      "kiste": "mellom"
+    },
+    {
+      "id": "li-t3",
+      "tittel": "Teori: map og filter",
+      "type": "teori",
+      "kort": [
+        "li-k5",
+        "li-k6"
+      ]
+    },
+    {
+      "id": "li-l3",
+      "tittel": "map: forvandle alle",
+      "type": "leksjon",
+      "kort": [
+        "li-k5"
+      ],
+      "oppgaver": [
+        "li-18",
+        "li-19",
+        "li-20",
+        "li-21",
+        "li-22",
+        "li-23",
+        "li-24"
+      ],
+      "vscode": "Bruk map på vennelista for å lage teksten «Mia er 25 år» for hver venn. Skriv ut den nye arrayen, og sjekk at den gamle er uendret.",
+      "hoydepunkt": "å forvandle alle elementene i en array med map"
+    },
+    {
+      "id": "li-l4",
+      "tittel": "filter: slipp inn noen",
+      "type": "leksjon",
+      "kort": [
+        "li-k6"
+      ],
+      "oppgaver": [
+        "li-25",
+        "li-26",
+        "li-27",
+        "li-28",
+        "li-29",
+        "li-30",
+        "li-31"
+      ],
+      "vscode": "Bruk filter for å finne vennene over 30, og map for å hente bare navnene deres. Skriv ut resultatet.",
+      "hoydepunkt": "å plukke ut elementer med filter, og å kombinere filter og map"
+    },
+    {
+      "id": "li-kiste2",
+      "tittel": "Kiste",
+      "type": "kiste",
+      "kiste": "stor"
+    },
+    {
+      "id": "li-prove",
+      "tittel": "Temaprøve: Arrays og objekter",
+      "type": "temaprove",
+      "kort": [],
+      "antall": 10,
+      "oppgaver": "alle",
+      "vscode": "Lag en handleliste som en array med objekter (navn, pris, kjopt). Bruk filter og map for å skrive ut navnene på det du ikke har kjøpt ennå.",
+      "hoydepunkt": "arrays, objekter, destrukturering, map og filter"
+    }
+  ],
+  "oppgaver": [
+    {
+      "id": "li-01",
+      "type": "forutsi",
+      "kort": "li-k1",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const frukt = [\"eple\", \"banan\", \"kiwi\"];\nconsole.log(frukt[1]);",
+      "valg": [
+        "banan",
+        "eple",
+        "kiwi",
+        "undefined"
+      ],
+      "riktig": 0,
+      "forklaring": "Plassene telles fra 0: eple er 0, banan er 1 og kiwi er 2."
+    },
+    {
+      "id": "li-02",
+      "type": "forutsi",
+      "kort": "li-k1",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const farger = [\"rosa\", \"gul\"];\nconsole.log(farger.length);\nconsole.log(farger[2]);",
+      "valg": [
+        "2\nundefined",
+        "2\ngul",
+        "3\nundefined",
+        "1\ngul"
+      ],
+      "riktig": 0,
+      "forklaring": "Arrayen har 2 elementer, på plass 0 og 1. Plass 2 finnes ikke, så den gir undefined."
+    },
+    {
+      "id": "li-03",
+      "type": "fyll-inn",
+      "kort": "li-k1",
+      "sporsmal": "Fyll inn så det første elementet skrives ut.",
+      "kode": "const dyr = [\"and\", \"gås\", \"svane\"];\nconsole.log(dyr[___]);",
+      "svar": [
+        "0"
+      ],
+      "bank": [
+        "0",
+        "1",
+        "-1",
+        "first"
+      ],
+      "forklaring": "Det første elementet ligger på plass 0."
+    },
+    {
+      "id": "li-04",
+      "type": "finn-feilen",
+      "kort": "li-k1",
+      "sporsmal": "Den siste varen skal skrives ut, men det kommer undefined. Trykk på linjen med feilen.",
+      "kode": "const varer = [\"melk\", \"brød\", \"egg\"];\nconst antall = varer.length;\nconsole.log(varer[antall]);",
+      "feilLinje": 3,
+      "forklaring": "antall er 3, men den siste plassen er 2 fordi vi teller fra 0. Skriv varer[antall - 1].",
+      "hint": "Hva er length her, og hva er nummeret på den siste plassen?"
+    },
+    {
+      "id": "li-05",
+      "type": "flervalg",
+      "kort": "li-k2",
+      "kodevalg": true,
+      "sporsmal": "Hvordan henter du alderen?",
+      "kode": "const ducky = { navn: \"Ducky\", alder: 2 };",
+      "valg": [
+        "ducky.alder",
+        "ducky[1]",
+        "ducky.2",
+        "alder.ducky"
+      ],
+      "riktig": 0,
+      "forklaring": "Et objekt har feltnavn, ikke plassnummer. Skriv objektet, punktum og feltnavnet."
+    },
+    {
+      "id": "li-06",
+      "type": "forutsi",
+      "kort": "li-k2",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const bok = { tittel: \"Ducky på tur\", sider: 40 };\nconsole.log(bok.sider);\nconsole.log(bok.forfatter);",
+      "valg": [
+        "40\nundefined",
+        "40\nforfatter",
+        "sider\nundefined",
+        "40\n(koden krasjer)"
+      ],
+      "riktig": 0,
+      "forklaring": "bok.sider er 40. Feltet forfatter finnes ikke, og et felt som mangler gir undefined, ikke en feil."
+    },
+    {
+      "id": "li-07",
+      "type": "dra-slipp",
+      "kort": "li-k2",
+      "sporsmal": "Bygg et objekt for en katt som heter Pus og er 3 år. Én bit er en felle.",
+      "biter": [
+        "const katt = {",
+        "navn: \"Pus\",",
+        "alder: 3,",
+        "};"
+      ],
+      "ekstra": [
+        "navn = \"Pus\","
+      ],
+      "forklaring": "Inni et objekt bruker du kolon: navn: \"Pus\". Likhetstegn bruker du når du lager variabler."
+    },
+    {
+      "id": "li-08",
+      "type": "fyll-inn",
+      "kort": "li-k2",
+      "sporsmal": "Fyll inn så det skrives «Ducky er 2 år».",
+      "kode": "const ducky = { navn: \"Ducky\", alder: 2 };\nconsole.log(`${ducky.navn} er ${ducky.___} år`);",
+      "svar": [
+        "alder"
+      ],
+      "bank": [
+        "alder",
+        "navn",
+        "2",
+        "[1]"
+      ],
+      "forklaring": "Feltet heter alder, så du henter det med ducky.alder."
+    },
+    {
+      "id": "li-09",
+      "type": "forklar-ducky",
+      "kort": "li-k2",
+      "sporsmal": "Forklar for Ducky: når bruker du en array, og når bruker du et objekt?",
+      "punkter": [
+        "En array er en rekke ting av samme slag, med plassnummer fra 0",
+        "Et objekt samler egenskaper om én ting, med feltnavn",
+        "Array: hent med [plass]. Objekt: hent med .felt"
+      ],
+      "modellsvar": "En array bruker jeg til en rekke ting av samme slag, som en handleliste. Den henter jeg fra med plassnummer, og første plass er 0. Et objekt bruker jeg for å beskrive én ting med flere egenskaper, som navn og alder. Der henter jeg med punktum og feltnavn."
+    },
+    {
+      "id": "li-10",
+      "type": "forutsi",
+      "kort": "li-k3",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const venner = [\n  { navn: \"Mia\", alder: 25 },\n  { navn: \"Ola\", alder: 31 },\n];\nconsole.log(venner[0].alder);",
+      "valg": [
+        "25",
+        "Mia",
+        "31",
+        "undefined"
+      ],
+      "riktig": 0,
+      "forklaring": "venner[0] er Mia-objektet. .alder henter 25 fra det."
+    },
+    {
+      "id": "li-11",
+      "type": "fyll-inn",
+      "kort": "li-k3",
+      "sporsmal": "Fyll inn så det skrives «Ola».",
+      "kode": "const venner = [\n  { navn: \"Mia\", alder: 25 },\n  { navn: \"Ola\", alder: 31 },\n];\nconsole.log(venner[___].___);",
+      "svar": [
+        "1",
+        "navn"
+      ],
+      "bank": [
+        "1",
+        "navn",
+        "0",
+        "alder"
+      ],
+      "forklaring": "Ola ligger på plass 1. Fra objektet henter du feltet navn: venner[1].navn."
+    },
+    {
+      "id": "li-12",
+      "type": "finn-feilen",
+      "kort": "li-k3",
+      "sporsmal": "Koden skal skrive «Mia», men gir undefined. Trykk på linjen med feilen.",
+      "kode": "const venner = [\n  { navn: \"Mia\", alder: 25 },\n  { navn: \"Ola\", alder: 31 },\n];\nconsole.log(venner.navn);",
+      "feilLinje": 5,
+      "forklaring": "venner er en array, og en array har ikke feltet navn. Velg plassen først: venner[0].navn."
+    },
+    {
+      "id": "li-13",
+      "type": "dra-slipp",
+      "kort": "li-k3",
+      "sporsmal": "Bygg en array med to venner: Mia (25) og Ola (31). Én bit er en felle.",
+      "biter": [
+        "const venner = [",
+        "{ navn: \"Mia\", alder: 25 },",
+        "{ navn: \"Ola\", alder: 31 },",
+        "];"
+      ],
+      "ekstra": [
+        "[ navn: \"Mia\", alder: 25 ],"
+      ],
+      "forklaring": "Hver venn er et objekt med krøllparenteser. Hakeparenteser rundt hele samlingen gjør det til en array."
+    },
+    {
+      "id": "li-14",
+      "type": "flervalg",
+      "kort": "li-k4",
+      "kodevalg": true,
+      "sporsmal": "Hvilken linje henter navn og alder ut av objektet person?",
+      "valg": [
+        "const { navn, alder } = person;",
+        "const [navn, alder] = person;",
+        "const navn, alder = person;",
+        "const person = { navn, alder };"
+      ],
+      "riktig": 0,
+      "forklaring": "Krøllparenteser på venstre side pakker ut felt fra et objekt. Hakeparenteser brukes for arrays. Den siste linjen gjør det motsatte: den lager et nytt objekt."
+    },
+    {
+      "id": "li-15",
+      "type": "forutsi",
+      "kort": "li-k4",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const film = { tittel: \"Ducky\", lengde: 90 };\nconst { tittel } = film;\nconsole.log(tittel);",
+      "valg": [
+        "Ducky",
+        "{ tittel: \"Ducky\" }",
+        "undefined",
+        "tittel"
+      ],
+      "riktig": 0,
+      "forklaring": "{ tittel } = film lager variabelen tittel med verdien fra film.tittel."
+    },
+    {
+      "id": "li-16",
+      "type": "finn-feilen",
+      "kort": "li-k4",
+      "sporsmal": "Koden skal skrive «Ducky», men gir undefined. Trykk på linjen med feilen.",
+      "kode": "const ducky = { navn: \"Ducky\", alder: 2 };\nconst { navnet } = ducky;\nconsole.log(navnet);",
+      "feilLinje": 2,
+      "forklaring": "Navnet i krøllparentesene må være likt feltnavnet. Feltet heter navn, ikke navnet."
+    },
+    {
+      "id": "li-17",
+      "type": "flervalg",
+      "kort": "li-k4",
+      "sporsmal": "I React ser du ofte function Hilsen({ navn }). Hva skjer i parameteren?",
+      "valg": [
+        "Feltet navn pakkes ut av objektet funksjonen får",
+        "Funksjonen får en array med navn",
+        "navn får en standardverdi",
+        "Funksjonen lager et nytt objekt"
+      ],
+      "riktig": 0,
+      "forklaring": "Det er destrukturering rett i parameteren. React gir komponenten ett objekt (props), og { navn } pakker ut feltet navn."
+    },
+    {
+      "id": "li-18",
+      "type": "flervalg",
+      "kort": "li-k5",
+      "sporsmal": "Hva gjør map?",
+      "valg": [
+        "Lager en ny array der hvert element er forvandlet av funksjonen",
+        "Fjerner elementer som ikke passer",
+        "Endrer den gamle arrayen",
+        "Finner det første elementet som passer"
+      ],
+      "riktig": 0,
+      "forklaring": "map går gjennom alle elementene og lager en ny array med svarene. Like mange inn som ut, og den gamle er urørt."
+    },
+    {
+      "id": "li-19",
+      "type": "forutsi",
+      "kort": "li-k5",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const priser = [10, 20, 30];\nconst medMoms = priser.map((p) => p * 1.25);\nconsole.log(medMoms);",
+      "valg": [
+        "[12.5, 25, 37.5]",
+        "[10, 20, 30]",
+        "[12.5]",
+        "75"
+      ],
+      "riktig": 0,
+      "forklaring": "Hver pris ganges med 1.25: 10 blir 12.5, 20 blir 25 og 30 blir 37.5. JavaScript bruker punktum som desimaltegn."
+    },
+    {
+      "id": "li-20",
+      "type": "forutsi",
+      "kort": "li-k5",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const navn = [\"mia\", \"ola\"];\nconst store = navn.map((n) => n.toUpperCase());\nconsole.log(store);\nconsole.log(navn);",
+      "valg": [
+        "[\"MIA\", \"OLA\"]\n[\"mia\", \"ola\"]",
+        "[\"MIA\", \"OLA\"]\n[\"MIA\", \"OLA\"]",
+        "[\"mia\", \"ola\"]\n[\"MIA\", \"OLA\"]",
+        "undefined\n[\"mia\", \"ola\"]"
+      ],
+      "riktig": 0,
+      "forklaring": "map lager en ny array. Den gamle, navn, er uendret."
+    },
+    {
+      "id": "li-21",
+      "type": "fyll-inn",
+      "kort": "li-k5",
+      "sporsmal": "Fyll inn så hver pris blir doblet.",
+      "kode": "const priser = [5, 10];\nconst doble = priser.___((p) => p * 2);",
+      "svar": [
+        "map"
+      ],
+      "bank": [
+        "map",
+        "filter",
+        "length",
+        "push"
+      ],
+      "forklaring": "map forvandler hvert element. Svaret blir [10, 20]."
+    },
+    {
+      "id": "li-22",
+      "type": "finn-feilen",
+      "kort": "li-k5",
+      "sporsmal": "Resultatet blir [undefined, undefined]. Trykk på linjen med feilen.",
+      "kode": "const tall = [1, 2];\nconst pluss = tall.map((t) => {\n  t + 10;\n});\nconsole.log(pluss);",
+      "feilLinje": 3,
+      "forklaring": "Pilfunksjonen har krøllparenteser, så den trenger return. Skriv return t + 10; eller fjern krøllparentesene.",
+      "hint": "Husker du regelen for pilfunksjoner med krøllparenteser?"
+    },
+    {
+      "id": "li-23",
+      "type": "forutsi",
+      "kort": "li-k5",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const venner = [\n  { navn: \"Mia\", alder: 25 },\n  { navn: \"Ola\", alder: 31 },\n];\nconst navn = venner.map((v) => v.navn);\nconsole.log(navn);",
+      "valg": [
+        "[\"Mia\", \"Ola\"]",
+        "[25, 31]",
+        "[{ navn: \"Mia\" }, { navn: \"Ola\" }]",
+        "\"Mia, Ola\""
+      ],
+      "riktig": 0,
+      "forklaring": "For hver venn v returnerer funksjonen v.navn. Den nye arrayen inneholder bare navnene."
+    },
+    {
+      "id": "li-24",
+      "type": "forklar-ducky",
+      "kort": "li-k5",
+      "sporsmal": "Forklar for Ducky: hva gjør map, og hva skjer med den gamle arrayen?",
+      "punkter": [
+        "map kjører en funksjon på hvert element",
+        "Svarene havner i en ny array",
+        "Den nye arrayen har like mange elementer",
+        "Den gamle arrayen er uendret"
+      ],
+      "modellsvar": "map går gjennom hvert element og kjører funksjonen min på det. Svarene samles i en ny array med like mange elementer. Den gamle arrayen rører den ikke. I React bruker jeg map til å gjøre data om til elementer på skjermen."
+    },
+    {
+      "id": "li-25",
+      "type": "forutsi",
+      "kort": "li-k6",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const tall = [3, 8, 12, 5];\nconst store = tall.filter((t) => t > 6);\nconsole.log(store);",
+      "valg": [
+        "[8, 12]",
+        "[false, true, true, false]",
+        "[3, 5]",
+        "[8, 12, 5]"
+      ],
+      "riktig": 0,
+      "forklaring": "filter beholder bare tallene der t > 6 er true: 8 og 12."
+    },
+    {
+      "id": "li-26",
+      "type": "flervalg",
+      "kort": "li-k6",
+      "sporsmal": "Du har 10 oppgaver og vil vise bare dem som ikke er ferdige. Hva bruker du?",
+      "valg": [
+        "filter",
+        "map",
+        "length",
+        "console.log"
+      ],
+      "riktig": 0,
+      "forklaring": "Du vil ha færre elementer ut enn inn, uten å endre dem. Det er jobben til filter."
+    },
+    {
+      "id": "li-27",
+      "type": "fyll-inn",
+      "kort": "li-k6",
+      "sporsmal": "Fyll inn så igjen bare inneholder oppgavene som ikke er ferdige.",
+      "kode": "const oppgaver = [\n  { tekst: \"Vaske\", ferdig: true },\n  { tekst: \"Handle\", ferdig: false },\n];\nconst igjen = oppgaver.___((o) => o.ferdig === false);",
+      "svar": [
+        "filter"
+      ],
+      "bank": [
+        "filter",
+        "map",
+        "length",
+        "ferdig"
+      ],
+      "forklaring": "filter beholder oppgavene der o.ferdig === false er true. igjen blir en array med bare Handle-oppgaven."
+    },
+    {
+      "id": "li-28",
+      "type": "finn-feilen",
+      "kort": "li-k6",
+      "sporsmal": "voksne skal bli [18, 40], men blir [false, true, true]. Trykk på linjen med feilen.",
+      "kode": "const aldre = [9, 18, 40];\nconst voksne = aldre.map((a) => a >= 18);\nconsole.log(voksne);",
+      "feilLinje": 2,
+      "forklaring": "map forvandler hvert element, så du får true/false i stedet for aldrene. filter beholder elementene der svaret er true."
+    },
+    {
+      "id": "li-29",
+      "type": "dra-slipp",
+      "kort": "li-k6",
+      "sporsmal": "Lag en array med bare de korte ordene, de med færre enn 4 bokstaver. Én bit er en felle.",
+      "biter": [
+        "const ord = [\"and\", \"gås\", \"svane\"];",
+        "const korte = ord.filter((o) => o.length < 4);",
+        "console.log(korte);"
+      ],
+      "ekstra": [
+        "const korte = ord.map((o) => o.length < 4);"
+      ],
+      "forklaring": "filter beholder \"and\" og \"gås\". map ville gitt [true, true, false]."
+    },
+    {
+      "id": "li-30",
+      "type": "forutsi",
+      "kort": "li-k6",
+      "sporsmal": "Hva skrives i konsollen?",
+      "kode": "const varer = [\n  { navn: \"melk\", pris: 25 },\n  { navn: \"ost\", pris: 90 },\n  { navn: \"brød\", pris: 40 },\n];\nconst billige = varer\n  .filter((v) => v.pris < 50)\n  .map((v) => v.navn);\nconsole.log(billige);",
+      "valg": [
+        "[\"melk\", \"brød\"]",
+        "[\"ost\"]",
+        "[25, 40]",
+        "[\"melk\", \"ost\", \"brød\"]"
+      ],
+      "riktig": 0,
+      "forklaring": "Først slipper filter gjennom varene under 50 kr (melk og brød). Så henter map bare navnene.",
+      "hint": "Først filter (hvem slipper inn?), så map (hva tar vi med ut?)."
+    },
+    {
+      "id": "li-31",
+      "type": "forklar-ducky",
+      "kort": "li-k6",
+      "sporsmal": "Forklar for Ducky: hva er forskjellen på map og filter?",
+      "punkter": [
+        "map forvandler hvert element, like mange ut som inn",
+        "filter beholder bare dem som gir true, så det kan bli færre",
+        "Begge lager en ny array",
+        "Ingen av dem endrer den gamle arrayen"
+      ],
+      "modellsvar": "map er samlebåndet: alle elementene forvandles, og det kommer like mange ut som inn. filter er dørvakten: den slipper bare gjennom dem som gir true, og ingen blir forandret. Begge gir meg en ny array og lar den gamle være."
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "id": "html-css",
+  "navn": "Semantisk HTML og flexbox",
+  "farge": "html",
+  "ikon": "🧱",
+  "kort": [
+    {
+      "id": "hc-k1",
+      "tittel": "Landemerker er rommene i huset",
+      "ikon": "🏠",
+      "metafor": "Et hus har gang, stue og bod, og alle vet hva de er til. Semantiske tagger gir siden de samme rommene, så en skjermleser kan si «hopp til stua».",
+      "kode": "<header>\n  <nav>...</nav>\n</header>\n<main>\n  <article>...</article>\n</main>\n<footer>...</footer>",
+      "hl": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "regel": "Semantiske tagger sier hva innholdet er: header, nav, main, footer, article, section. Skjermleserbrukere kan hoppe mellom landemerker som nav og main. Bruk én main per side. div sier ingenting om innholdet, så bruk den bare når du trenger en boks til styling.",
+      "huskeregel": "Si hva det er, ikke hvordan det ser ut."
+    },
+    {
+      "id": "hc-k2",
+      "tittel": "Overskrifter er en innholdsfortegnelse",
+      "ikon": "📑",
+      "metafor": "Overskriftene er kapitlene og underkapitlene i en bok. Mange skjermleserbrukere hopper fra overskrift til overskrift for å få oversikt, akkurat som du skumleser en innholdsfortegnelse.",
+      "kode": "<h1>Ducky lærer React</h1>\n<h2>Uke 1</h2>\n<h3>Variabler</h3>\n<h3>Funksjoner</h3>\n<h2>Uke 2</h2>",
+      "hl": [
+        1,
+        2,
+        3
+      ],
+      "regel": "Velg nivå etter struktur, ikke etter størrelse. Bruk én h1 per side, og ikke hopp over nivåer (fra h2 rett til h4). Vil du ha en annen størrelse, fikser du det i CSS.",
+      "huskeregel": "Nivået er for strukturen, CSS er for størrelsen."
+    },
+    {
+      "id": "hc-k3",
+      "tittel": "Alt-tekst: beskriv bildet på telefonen",
+      "ikon": "🖼️",
+      "metafor": "Tenk deg at du ringer en venn og forteller hva bildet viser. Det du sier, er alt-teksten.",
+      "kode": "<img src=\"ducky.png\" alt=\"Gul gummiand med blå lue\">\n<img src=\"bolge.svg\" alt=\"\">",
+      "hl": [
+        1,
+        2
+      ],
+      "regel": "alt beskriver det bildet formidler. Rent pynt får tom alt=\"\", så skjermleseren hopper over det. Ikke skriv «bilde av», det sier skjermleseren selv. Mangler alt helt, kan skjermleseren lese opp filnavnet.",
+      "huskeregel": "Innhold: beskriv det. Pynt: alt=\"\"."
+    },
+    {
+      "id": "hc-k4",
+      "tittel": "label hører til feltet",
+      "ikon": "🏷️",
+      "metafor": "En navnelapp på en kopp hjelper bare hvis den sitter på riktig kopp. for på label må peke på id-en til feltet.",
+      "kode": "<label for=\"epost\">E-post</label>\n<input id=\"epost\" type=\"email\">",
+      "hl": [
+        1,
+        2
+      ],
+      "regel": "for på label skal være lik id på input. Da leser skjermleseren opp ledeteksten når feltet får fokus, og et klikk på teksten setter markøren i feltet. placeholder er ikke en label: den forsvinner når du skriver.",
+      "huskeregel": "for = id. Samme ord, samme kopp."
+    },
+    {
+      "id": "hc-k5",
+      "tittel": "Flexbox: bokhylla",
+      "ikon": "📚",
+      "metafor": "display: flex gjør en boks om til en bokhylle. Barna stiller seg på rekke som bøker. gap er luften mellom bøkene.",
+      "kode": ".rad {\n  display: flex;\n  flex-direction: row;\n  gap: 16px;\n}",
+      "hl": [
+        2,
+        3,
+        4
+      ],
+      "regel": "display: flex settes på forelderen, og da legges barna på rekke. row (på rad) er standard. flex-direction: column stabler barna under hverandre. gap gir like mye luft mellom alle barna.",
+      "huskeregel": "flex på forelderen, ikke på barna."
+    },
+    {
+      "id": "hc-k6",
+      "tittel": "justify-content og align-items",
+      "ikon": "↔️",
+      "metafor": "Hovedaksen er hylla, retningen bøkene står etter hverandre. justify-content fordeler bøkene bortover hylla. align-items bestemmer om de står inntil bunnen, toppen eller midt i hylla.",
+      "kode": ".topp {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}",
+      "hl": [
+        3,
+        4
+      ],
+      "regel": "justify-content plasserer barna langs hovedaksen, som er vannrett med row. align-items plasserer dem på tvers, altså loddrett med row. Med flex-direction: column bytter de retning.",
+      "huskeregel": "justify = langs, align = på tvers."
+    },
+    {
+      "id": "hc-k7",
+      "tittel": "flex-wrap og flex: 1",
+      "ikon": "🌊",
+      "metafor": "Når hylla blir for kort, setter du resten av bøkene på hylla under. Og en bok som får flex: 1 er en trekkspillmappe som fyller all ledig plass.",
+      "kode": ".kortliste {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n\n.sokefelt {\n  flex: 1;\n}",
+      "hl": [
+        3,
+        8
+      ],
+      "regel": "Uten wrap prøver flexbox å presse alle barna inn på én linje. flex-wrap: wrap lar dem bryte til en ny linje når det blir trangt, fint på mobil. flex: 1 på et barn lar det ta all ledig plass på linjen.",
+      "huskeregel": "wrap = ny linje ved behov. flex: 1 = fyll plassen."
+    }
+  ],
+  "leksjoner": [
+    {
+      "id": "hc-t1",
+      "tittel": "Teori: Landemerker og overskrifter",
+      "type": "teori",
+      "kort": [
+        "hc-k1",
+        "hc-k2"
+      ]
+    },
+    {
+      "id": "hc-l1",
+      "tittel": "Gi siden rom og kapitler",
+      "type": "leksjon",
+      "kort": [
+        "hc-k1",
+        "hc-k2"
+      ],
+      "oppgaver": [
+        "hc-01",
+        "hc-02",
+        "hc-03",
+        "hc-04",
+        "hc-05",
+        "hc-06",
+        "hc-07",
+        "hc-08",
+        "hc-09"
+      ],
+      "vscode": "Lag en side med header (med nav inni), main og footer. Bruk én h1 og h2 for seksjonene. Kjør Lighthouse i Chrome DevTools og se på Accessibility-poengsummen.",
+      "hoydepunkt": "semantiske landemerker og riktige overskriftsnivåer"
+    },
+    {
+      "id": "hc-t2",
+      "tittel": "Teori: Alt-tekst og label",
+      "type": "teori",
+      "kort": [
+        "hc-k3",
+        "hc-k4"
+      ]
+    },
+    {
+      "id": "hc-l2",
+      "tittel": "Bilder og felt alle kan bruke",
+      "type": "leksjon",
+      "kort": [
+        "hc-k3",
+        "hc-k4"
+      ],
+      "oppgaver": [
+        "hc-10",
+        "hc-11",
+        "hc-12",
+        "hc-13",
+        "hc-14",
+        "hc-15",
+        "hc-16",
+        "hc-17"
+      ],
+      "vscode": "Legg til to bilder: ett med innhold og en god alt-tekst, og ett som bare er pynt med alt=\"\". Lag et skjema med koblede labels for navn og e-post, og klikk på label-teksten for å sjekke koblingen.",
+      "hoydepunkt": "gode alt-tekster, og labels som er koblet til feltene sine"
+    },
+    {
+      "id": "hc-kiste1",
+      "tittel": "Kiste",
+      "type": "kiste",
+      "kiste": "mellom"
+    },
+    {
+      "id": "hc-t3",
+      "tittel": "Teori: Flexbox",
+      "type": "teori",
+      "kort": [
+        "hc-k5",
+        "hc-k6",
+        "hc-k7"
+      ]
+    },
+    {
+      "id": "hc-l3",
+      "tittel": "Bokhylla",
+      "type": "leksjon",
+      "kort": [
+        "hc-k5",
+        "hc-k6"
+      ],
+      "oppgaver": [
+        "hc-18",
+        "hc-19",
+        "hc-20",
+        "hc-21",
+        "hc-22",
+        "hc-23",
+        "hc-24",
+        "hc-25",
+        "hc-26"
+      ],
+      "vscode": "Lag en header med logoen til venstre og menyen til høyre med flexbox. Sentrer menypunktene loddrett.",
+      "hoydepunkt": "flexbox, og forskjellen på justify-content og align-items"
+    },
+    {
+      "id": "hc-l4",
+      "tittel": "Når hylla blir for kort",
+      "type": "leksjon",
+      "kort": [
+        "hc-k7"
+      ],
+      "oppgaver": [
+        "hc-27",
+        "hc-28",
+        "hc-29",
+        "hc-30",
+        "hc-31"
+      ],
+      "vscode": "Lag seks kort i en .kortliste med flex-wrap: wrap og gap. Gjør nettleservinduet smalt og se at kortene bryter til en ny linje.",
+      "hoydepunkt": "flex-wrap for mobil, og flex: 1 for å fylle ledig plass"
+    },
+    {
+      "id": "hc-kiste2",
+      "tittel": "Kiste",
+      "type": "kiste",
+      "kiste": "stor"
+    },
+    {
+      "id": "hc-prove",
+      "tittel": "Temaprøve: Semantisk HTML og flexbox",
+      "type": "temaprove",
+      "kort": [],
+      "antall": 10,
+      "oppgaver": "alle",
+      "vscode": "Bygg en liten profilside: header med nav, main med et bilde med god alt-tekst, et kontaktskjema med koblede labels, og kort som legges ut med flexbox og wrap.",
+      "hoydepunkt": "semantisk HTML, overskrifter, alt-tekst, labels og flexbox"
+    }
+  ],
+  "oppgaver": [
+    {
+      "id": "hc-01",
+      "type": "flervalg",
+      "kort": "hc-k1",
+      "kodevalg": true,
+      "a11y": true,
+      "sporsmal": "Hvilken tagg bruker du rundt hovedinnholdet på siden?",
+      "valg": [
+        "<main>",
+        "<div id=\"main\">",
+        "<section class=\"main\">",
+        "<body>"
+      ],
+      "riktig": 0,
+      "forklaring": "main er landemerket for hovedinnholdet. En div med id main ser lik ut, men sier ingenting til skjermleseren."
+    },
+    {
+      "id": "hc-02",
+      "type": "flervalg",
+      "kort": "hc-k1",
+      "a11y": true,
+      "sporsmal": "Hvorfor bruke <nav> i stedet for <div class=\"meny\">?",
+      "valg": [
+        "Skjermlesere kjenner igjen nav som et landemerke og lar brukeren hoppe dit",
+        "nav gjør menyen vannrett",
+        "div kan ikke inneholde lenker",
+        "nav laster raskere"
+      ],
+      "riktig": 0,
+      "forklaring": "nav sier «her er navigasjonen». Det gjør siden lettere å bruke for skjermleserbrukere, og koden lettere å lese."
+    },
+    {
+      "id": "hc-03",
+      "type": "dra-slipp",
+      "kort": "hc-k1",
+      "sporsmal": "Bygg siden med landemerkene i riktig rekkefølge. Én bit er en felle.",
+      "biter": [
+        "<header>Ducky lærer React</header>",
+        "<main>Dagens økt</main>",
+        "<footer>Kontakt oss</footer>"
+      ],
+      "ekstra": [
+        "<div class=\"main\">Dagens økt</div>"
+      ],
+      "forklaring": "Toppen er header, hovedinnholdet er main, og bunnen er footer. En div med klassen main er ikke et landemerke.",
+      "a11y": true
+    },
+    {
+      "id": "hc-04",
+      "type": "finn-feilen",
+      "kort": "hc-k1",
+      "sporsmal": "Én linje gjør siden vanskeligere å navigere for skjermleserbrukere. Trykk på den.",
+      "kode": "<header>\n  <h1>Ducky</h1>\n</header>\n<div class=\"hovedinnhold\">\n  <h2>Dagens økt</h2>\n</div>\n<footer>Kontakt oss</footer>",
+      "feilLinje": 4,
+      "forklaring": "Hovedinnholdet bør ligge i main, ikke i en div. Da kan skjermleseren hoppe rett dit.",
+      "a11y": true
+    },
+    {
+      "id": "hc-05",
+      "type": "fyll-inn",
+      "kort": "hc-k1",
+      "sporsmal": "Fyll inn riktig tagg for menyen.",
+      "kode": "<___>\n  <a href=\"/\">Hjem</a>\n  <a href=\"/om\">Om oss</a>\n</nav>",
+      "svar": [
+        "nav"
+      ],
+      "bank": [
+        "nav",
+        "div",
+        "menu",
+        "header"
+      ],
+      "forklaring": "Navigasjonslenker hører hjemme i nav. Slutt-taggen viser også at det skal være nav."
+    },
+    {
+      "id": "hc-06",
+      "type": "flervalg",
+      "kort": "hc-k2",
+      "a11y": true,
+      "sporsmal": "Du vil ha en mindre overskrift under en h2. Hvilken bruker du?",
+      "valg": [
+        "h3, og gjør den mindre med CSS om du vil",
+        "h5, fordi den er liten",
+        "Et p-element med fet skrift",
+        "h1"
+      ],
+      "riktig": 0,
+      "forklaring": "Nivået følger strukturen: under h2 kommer h3. Størrelsen styrer du med CSS."
+    },
+    {
+      "id": "hc-07",
+      "type": "finn-feilen",
+      "kort": "hc-k2",
+      "sporsmal": "Overskriftsnivåene har et hull. Trykk på linjen med feilen.",
+      "kode": "<h1>Oppskrifter</h1>\n<h2>Vafler</h2>\n<h4>Ingredienser</h4>\n<h2>Pannekaker</h2>",
+      "feilLinje": 3,
+      "forklaring": "Fra h2 hopper den rett til h4. Ingredienser er et underkapittel av Vafler, så det skal være h3.",
+      "a11y": true
+    },
+    {
+      "id": "hc-08",
+      "type": "flervalg",
+      "kort": "hc-k2",
+      "a11y": true,
+      "sporsmal": "Hvor mange h1 bør en vanlig side ha?",
+      "valg": [
+        "Én",
+        "Én per seksjon",
+        "Så mange du vil",
+        "Ingen"
+      ],
+      "riktig": 0,
+      "forklaring": "h1 er tittelen på hele siden. Én h1 gjør det tydelig for alle hva siden handler om."
+    },
+    {
+      "id": "hc-09",
+      "type": "forklar-ducky",
+      "kort": "hc-k1",
+      "sporsmal": "Forklar for Ducky: hvorfor bruker vi semantiske tagger som main og nav?",
+      "punkter": [
+        "De forteller hva innholdet er, ikke hvordan det ser ut",
+        "Skjermlesere kan hoppe mellom landemerker",
+        "Koden blir lettere å lese for andre",
+        "div sier ingenting om innholdet"
+      ],
+      "modellsvar": "Semantiske tagger forteller hva innholdet er. Skjermleserbrukere kan hoppe rett til main eller nav, og andre utviklere skjønner koden raskere. En div sier ingenting, så den bruker jeg bare til styling.",
+      "a11y": true
+    },
+    {
+      "id": "hc-10",
+      "type": "flervalg",
+      "kort": "hc-k3",
+      "a11y": true,
+      "sporsmal": "Hva er en god alt-tekst for et produktbilde av en gul regnjakke?",
+      "valg": [
+        "Gul regnjakke med hette",
+        "Bilde av en jakke",
+        "jakke_gul_01.jpg",
+        "Klikk her"
+      ],
+      "riktig": 0,
+      "forklaring": "Beskriv det bildet viser, kort og konkret. «Bilde av» sier skjermleseren selv, og filnavn hjelper ingen."
+    },
+    {
+      "id": "hc-11",
+      "type": "flervalg",
+      "kort": "hc-k3",
+      "kodevalg": true,
+      "a11y": true,
+      "sporsmal": "Et bilde er bare pynt: en bølgestrek mellom to seksjoner. Hva skriver du?",
+      "valg": [
+        "alt=\"\"",
+        "alt=\"pynt\"",
+        "alt=\"bølgestrek\"",
+        "Ingen alt i det hele tatt"
+      ],
+      "riktig": 0,
+      "forklaring": "Tom alt sier at bildet er pynt, så skjermleseren hopper over det. Uten alt kan den lese opp filnavnet."
+    },
+    {
+      "id": "hc-12",
+      "type": "finn-feilen",
+      "kort": "hc-k3",
+      "sporsmal": "Én alt-tekst hjelper ikke en skjermleserbruker. Trykk på linjen.",
+      "kode": "<h2>Våre ender</h2>\n<img src=\"ducky.png\" alt=\"bilde av ducky.png\">\n<p>Ducky elsker å bade.</p>",
+      "feilLinje": 2,
+      "forklaring": "Alt-teksten gjentar filnavnet og «bilde av». Beskriv heller hva bildet viser, som «Gul gummiand som plasker i vann».",
+      "a11y": true
+    },
+    {
+      "id": "hc-13",
+      "type": "fyll-inn",
+      "kort": "hc-k4",
+      "sporsmal": "Fyll inn så labelen kobles til feltet.",
+      "kode": "<label ___=\"navn\">Navn</label>\n<input ___=\"navn\" type=\"text\">",
+      "svar": [
+        "for",
+        "id"
+      ],
+      "bank": [
+        "for",
+        "id",
+        "name",
+        "class"
+      ],
+      "forklaring": "for på label peker på id på input. name brukes når skjemaet sendes, men kobler ikke labelen.",
+      "a11y": true
+    },
+    {
+      "id": "hc-14",
+      "type": "finn-feilen",
+      "kort": "hc-k4",
+      "sporsmal": "Labelen er ikke koblet til feltet. Trykk på linjen der id-en ikke stemmer.",
+      "kode": "<label for=\"epost\">E-post</label>\n<input id=\"e-post\" type=\"email\">",
+      "feilLinje": 2,
+      "forklaring": "for er epost, men id er e-post. De må være helt like, ellers er de ikke koblet.",
+      "a11y": true
+    },
+    {
+      "id": "hc-15",
+      "type": "flervalg",
+      "kort": "hc-k4",
+      "a11y": true,
+      "sporsmal": "Holder det med placeholder=\"E-post\" i stedet for en label?",
+      "valg": [
+        "Nei, placeholder forsvinner når du skriver og er ikke en ekte label",
+        "Ja, skjermlesere leser alltid placeholder",
+        "Ja, så lenge teksten er grå",
+        "Nei, placeholder virker bare på mobil"
+      ],
+      "riktig": 0,
+      "forklaring": "Placeholder forsvinner når du begynner å skrive, har ofte svak kontrast og er ikke en label. Bruk en synlig label."
+    },
+    {
+      "id": "hc-16",
+      "type": "dra-slipp",
+      "kort": "hc-k4",
+      "sporsmal": "Lag et koblet felt for telefonnummer: først label, så input. Én bit er en felle.",
+      "biter": [
+        "<label for=\"tlf\">Telefon</label>",
+        "<input id=\"tlf\" type=\"tel\">"
+      ],
+      "ekstra": [
+        "<input name=\"telefon\" type=\"tel\">"
+      ],
+      "forklaring": "id-en på input må være lik for på label. name alene kobler ikke labelen.",
+      "a11y": true
+    },
+    {
+      "id": "hc-17",
+      "type": "forklar-ducky",
+      "kort": "hc-k3",
+      "sporsmal": "Forklar for Ducky: hvordan skriver du en god alt-tekst?",
+      "punkter": [
+        "Beskriv det bildet formidler, slik du ville sagt det på telefonen",
+        "Ikke skriv «bilde av», det sier skjermleseren selv",
+        "Bilder som bare er pynt får alt=\"\"",
+        "Uten alt kan skjermleseren lese opp filnavnet"
+      ],
+      "modellsvar": "Jeg beskriver det bildet formidler, kort, som om jeg fortalte det på telefonen. Jeg skriver ikke «bilde av», for det sier skjermleseren selv. Er bildet bare pynt, får det alt=\"\" så det hoppes over. Uten alt kan skjermleseren finne på å lese opp filnavnet.",
+      "a11y": true
+    },
+    {
+      "id": "hc-18",
+      "type": "flervalg",
+      "kort": "hc-k5",
+      "sporsmal": "Hvor setter du display: flex?",
+      "valg": [
+        "På forelderen, så barna legges på rekke",
+        "På hvert av barna",
+        "Alltid på body",
+        "På det siste barnet"
+      ],
+      "riktig": 0,
+      "forklaring": "display: flex gjør et element til en flex-beholder. Det er barna til det elementet som legges på rekke."
+    },
+    {
+      "id": "hc-19",
+      "type": "flervalg",
+      "kort": "hc-k5",
+      "sporsmal": "Menyen har tre lenker. Hvordan legges de?",
+      "kode": ".meny {\n  display: flex;\n  flex-direction: column;\n}",
+      "valg": [
+        "Under hverandre",
+        "Ved siden av hverandre",
+        "Oppå hverandre i samme punkt",
+        "I et rutenett med to kolonner"
+      ],
+      "riktig": 0,
+      "forklaring": "flex-direction: column stabler barna under hverandre."
+    },
+    {
+      "id": "hc-20",
+      "type": "fyll-inn",
+      "kort": "hc-k5",
+      "sporsmal": "Fyll inn så barna legges på rekke med 16px luft mellom.",
+      "kode": ".rad {\n  display: ___;\n  ___: 16px;\n}",
+      "svar": [
+        "flex",
+        "gap"
+      ],
+      "bank": [
+        "flex",
+        "gap",
+        "block",
+        "margin"
+      ],
+      "forklaring": "display: flex legger barna på rekke, og gap gir luft mellom dem. margin på .rad ville gitt luft rundt hele raden, ikke mellom barna."
+    },
+    {
+      "id": "hc-21",
+      "type": "flervalg",
+      "kort": "hc-k6",
+      "kodevalg": true,
+      "sporsmal": "Med display: flex og row: hva sentrerer barna loddrett?",
+      "valg": [
+        "align-items: center;",
+        "justify-content: center;",
+        "vertical-align: middle;",
+        "text-align: center;"
+      ],
+      "riktig": 0,
+      "forklaring": "Med row er hovedaksen vannrett. align-items virker på tvers av den, altså loddrett."
+    },
+    {
+      "id": "hc-22",
+      "type": "flervalg",
+      "kort": "hc-k6",
+      "kodevalg": true,
+      "sporsmal": "Du vil ha logoen helt til venstre og menyen helt til høyre i headeren. Hva bruker du?",
+      "valg": [
+        "justify-content: space-between;",
+        "align-items: space-between;",
+        "justify-content: center;",
+        "flex-direction: column;"
+      ],
+      "riktig": 0,
+      "forklaring": "space-between legger det første barnet i starten og det siste i slutten av hovedaksen, med all ledig plass mellom."
+    },
+    {
+      "id": "hc-23",
+      "type": "finn-feilen",
+      "kort": "hc-k6",
+      "sporsmal": "Knappene skal stå midt på vannrett, men står til venstre. Trykk på linjen med feilen.",
+      "kode": ".knapper {\n  display: flex;\n  align-items: center;\n}",
+      "feilLinje": 3,
+      "forklaring": "Med row er vannrett hovedaksen, og den styres av justify-content. Skriv justify-content: center;.",
+      "hint": "Hvilken egenskap virker langs hovedaksen?"
+    },
+    {
+      "id": "hc-24",
+      "type": "dra-slipp",
+      "kort": "hc-k6",
+      "sporsmal": "Sentrer innholdet både vannrett og loddrett. Ta justify-content før align-items. Én bit er en felle.",
+      "biter": [
+        ".midt {",
+        "display: flex;",
+        "justify-content: center;",
+        "align-items: center;",
+        "}"
+      ],
+      "ekstra": [
+        "text-align: center;"
+      ],
+      "forklaring": "justify-content sentrerer langs hovedaksen og align-items på tvers. text-align sentrerer bare tekst inni et element."
+    },
+    {
+      "id": "hc-25",
+      "type": "flervalg",
+      "kort": "hc-k6",
+      "sporsmal": "Hvor havner barna?",
+      "kode": ".kolonne {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}",
+      "valg": [
+        "Under hverandre, midtstilt vannrett",
+        "Ved siden av hverandre, midtstilt loddrett",
+        "Under hverandre, til venstre",
+        "Ved siden av hverandre, til venstre"
+      ],
+      "riktig": 0,
+      "forklaring": "Med column er hovedaksen loddrett. align-items virker på tvers, så center midtstiller barna vannrett.",
+      "hint": "Med column bytter justify og align retning."
+    },
+    {
+      "id": "hc-26",
+      "type": "forklar-ducky",
+      "kort": "hc-k6",
+      "sporsmal": "Forklar for Ducky: hva er forskjellen på justify-content og align-items?",
+      "punkter": [
+        "justify-content plasserer langs hovedaksen",
+        "align-items plasserer på tvers av hovedaksen",
+        "Med row er hovedaksen vannrett",
+        "Med column bytter de retning"
+      ],
+      "modellsvar": "justify-content fordeler barna langs hovedaksen, og align-items plasserer dem på tvers. Med row er hovedaksen vannrett, så justify-content styrer vannrett og align-items loddrett. Med column er det omvendt."
+    },
+    {
+      "id": "hc-27",
+      "type": "flervalg",
+      "kort": "hc-k7",
+      "kodevalg": true,
+      "sporsmal": "Kortene presses sammen på mobil. Hva lar dem bryte til en ny linje?",
+      "valg": [
+        "flex-wrap: wrap;",
+        "flex-direction: row;",
+        "align-items: wrap;",
+        "display: block;"
+      ],
+      "riktig": 0,
+      "forklaring": "flex-wrap: wrap lar barna gå videre på en ny linje når det ikke er plass."
+    },
+    {
+      "id": "hc-28",
+      "type": "flervalg",
+      "kort": "hc-k7",
+      "sporsmal": "Raden har et søkefelt og en knapp. Hva skjer med søkefeltet?",
+      "kode": ".sokerad {\n  display: flex;\n  gap: 8px;\n}\n\n.sokefelt {\n  flex: 1;\n}",
+      "valg": [
+        "Det tar all ledig plass, og knappen beholder sin bredde",
+        "Det blir like bredt som knappen",
+        "Det havner på en ny linje",
+        "Det blir 1 piksel bredt"
+      ],
+      "riktig": 0,
+      "forklaring": "flex: 1 betyr «vokse og fylle ledig plass». Knappen har ingen flex, så den beholder sin naturlige bredde."
+    },
+    {
+      "id": "hc-29",
+      "type": "fyll-inn",
+      "kort": "hc-k7",
+      "sporsmal": "Fyll inn så kortene bryter til en ny linje når det blir trangt.",
+      "kode": ".kortliste {\n  display: flex;\n  flex-wrap: ___;\n}",
+      "svar": [
+        "wrap"
+      ],
+      "bank": [
+        "wrap",
+        "nowrap",
+        "column",
+        "break"
+      ],
+      "forklaring": "wrap slår på linjebryting. nowrap er standarden, der alt presses inn på én linje."
+    },
+    {
+      "id": "hc-30",
+      "type": "flervalg",
+      "kort": "hc-k7",
+      "a11y": true,
+      "sporsmal": "Du lager en meny som legges ut med flexbox. Hvilken HTML er best?",
+      "valg": [
+        "En nav med en ul, og lenkene i hver sin li",
+        "En div med span-elementer du klikker på",
+        "En nav med div-er som har klikk-lyttere",
+        "Et p-element med lenker"
+      ],
+      "riktig": 0,
+      "forklaring": "Flexbox kan legge ut hva som helst, så velg HTML-en etter betydning. nav og ul forteller skjermleseren at det er en meny med et visst antall lenker."
+    },
+    {
+      "id": "hc-31",
+      "type": "forklar-ducky",
+      "kort": "hc-k7",
+      "sporsmal": "Forklar for Ducky: hva gjør flex-wrap: wrap og flex: 1?",
+      "punkter": [
+        "flex-wrap: wrap lar barna bryte til en ny linje når det blir trangt",
+        "Uten wrap presser flexbox alt inn på én linje",
+        "flex: 1 lar et barn ta all ledig plass"
+      ],
+      "modellsvar": "Uten wrap presser flexbox alle barna inn på én linje, selv om de blir klemt. Med flex-wrap: wrap får de gå videre på en ny linje. flex: 1 setter jeg på et barn som skal fylle den ledige plassen, som et søkefelt ved siden av en knapp."
+    }
+  ]
+}

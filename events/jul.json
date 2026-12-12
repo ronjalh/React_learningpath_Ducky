@@ -1,0 +1,64 @@
+{
+  "_info": "Julekalenderen. Et 'samle'-event: kuler samles på treet, én luke per dag. Alt styres herfra.",
+  "id": "jul-2026",
+  "type": "samle",
+  "navn": "Duckys julekalender",
+  "fra": "2026-12-01",
+  "til": "2026-12-24",
+  "visTil": "2027-01-06",
+  "stjerneVed": 20,
+  "maks": 24,
+  "samleobjekt": "kule",
+  "regler": {
+    "_info": "Hvordan kuler tjenes. maksPerDag teller alle kuler en dag.",
+    "maksPerDag": 3,
+    "vanlig": "hvert fullført dagsmål gir en vanlig kule",
+    "utenHint": "en økt uten hint gir en ekstra spesialkule (én per dag)",
+    "streak": "hver 3. dag på rad gir en streak-kule",
+    "taIgjen": "for hver glemt dag kan du åpne en ta-igjen-luke etter en økt"
+  },
+  "kuler": {
+    "vanlig": ["assets/events/jul/kule-vanlig-rosa.svg", "assets/events/jul/kule-vanlig-himmelbla.svg", "assets/events/jul/kule-vanlig-gul.svg", "assets/events/jul/kule-vanlig-lavendel.svg", "assets/events/jul/kule-vanlig-korall.svg"],
+    "utenHint": "assets/events/jul/kule-uten-hint.svg",
+    "streak": "assets/events/jul/kule-streak.svg",
+    "taIgjen": "assets/events/jul/kule-ta-igjen.svg"
+  },
+  "tre": [
+    { "fra": 0, "bilde": "assets/events/jul/tre-0-tomt.svg" },
+    { "fra": 1, "bilde": "assets/events/jul/tre-1-6-kuler.svg" },
+    { "fra": 7, "bilde": "assets/events/jul/tre-2-12-kuler.svg" },
+    { "fra": 13, "bilde": "assets/events/jul/tre-3-18-kuler.svg" },
+    { "fra": 19, "bilde": "assets/events/jul/tre-4-fullt.svg" },
+    { "fra": 20, "bilde": "assets/events/jul/tre-5-stjerne.svg", "stjerne": true }
+  ],
+  "premie": {
+    "stempel": { "id": "jul-2026", "bilde": "assets/events/jul/stempel-jul-2026.svg", "tittel": "Jul 2026" },
+    "antrekk": "julegenser"
+  },
+  "luker": [
+    { "dag": 1, "type": "brodsmuler", "antall": 10 },
+    { "dag": 2, "type": "kodefakta", "tekst": "JSX er ikke HTML. Det blir til vanlige JavaScript-kall før nettleseren ser det." },
+    { "dag": 3, "type": "brodsmuler", "antall": 15 },
+    { "dag": 4, "type": "antrekk", "vare": "nisselue" },
+    { "dag": 5, "type": "kodefakta", "tekst": "props er bare et vanlig objekt. Prøv console.log(props) i en komponent!" },
+    { "dag": 6, "type": "brodsmuler", "antall": 10 },
+    { "dag": 7, "type": "kodefakta", "tekst": "Komponenter må starte med stor bokstav. <knapp /> blir tolket som en HTML-tagg." },
+    { "dag": 8, "type": "brodsmuler", "antall": 20 },
+    { "dag": 9, "type": "kodefakta", "tekst": "I JSX skriver du className i stedet for class." },
+    { "dag": 10, "type": "brodsmuler", "antall": 15 },
+    { "dag": 11, "type": "kodefakta", "tekst": "key-propen er spesiell: React bruker den selv, så barnet får den aldri i props." },
+    { "dag": 12, "type": "antrekk", "vare": "skjerf" },
+    { "dag": 13, "type": "brodsmuler", "antall": 15 },
+    { "dag": 14, "type": "kodefakta", "tekst": "Du kan sende alle feltene i et objekt som props med spread: <Kort {...bruker} />." },
+    { "dag": 15, "type": "brodsmuler", "antall": 20 },
+    { "dag": 16, "type": "kodefakta", "tekst": "React Developer Tools i nettleseren viser props for hver komponent. Supert til feilsøking!" },
+    { "dag": 17, "type": "brodsmuler", "antall": 15 },
+    { "dag": 18, "type": "kodefakta", "tekst": "aria-label skrives med bindestrek også i JSX, akkurat som i HTML." },
+    { "dag": 19, "type": "brodsmuler", "antall": 20 },
+    { "dag": 20, "type": "antrekk", "vare": "lue" },
+    { "dag": 21, "type": "kodefakta", "tekst": "En komponent kan returnere null for å ikke vise noe som helst." },
+    { "dag": 22, "type": "brodsmuler", "antall": 25 },
+    { "dag": 23, "type": "kodefakta", "tekst": "Fragmenter (<>...</>) lar deg returnere flere elementer uten en ekstra div." },
+    { "dag": 24, "type": "brodsmuler", "antall": 50 }
+  ]
+}

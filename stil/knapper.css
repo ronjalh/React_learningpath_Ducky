@@ -1,0 +1,23 @@
+/* Knapper, ikonknapper, filterfaner, chipvalg og brytere */
+.knapp{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:16px;border:2.5px solid var(--strek);background:var(--kort);font-weight:900;font-size:17px;box-shadow:var(--skygge);text-decoration:none;color:var(--ink)}
+.knapp:active{transform:translateY(2px);box-shadow:0 1px 0 var(--strek)}
+.knapp.stor{width:100%;min-height:60px;font-size:20px;border-radius:20px}
+.knapp.rosa{background:var(--html-flate);color:var(--html-flate-ink)}
+.knapp.turkis{background:var(--react-flate);color:var(--react-flate-ink)}
+.knapp.gul{background:var(--js-flate);color:var(--js-flate-ink)}
+.knapp.ok{background:var(--ok-flate);color:var(--ok-flate-ink);border-color:var(--strek)}
+.knapp.feilk{background:var(--feil-flate);color:var(--feil-flate-ink)}
+.knapp:disabled{opacity:.45;box-shadow:none;cursor:default;transform:none}
+.knapp.flat{box-shadow:none;border-width:2px;border-color:var(--linje);min-height:44px;font-size:15px}
+.lenke{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:800;padding:10px 4px;min-height:44px}
+.ikonknapp{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:2px solid var(--linje);background:var(--kort)}
+.treknapp{position:relative;border-color:var(--react);background:light-dark(#DDF5EF,#173A35)}
+.treknapp i{position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:var(--html);border:2px solid var(--bg)}
+.faner-indre{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.faner-indre button{flex:none;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--linje);background:var(--kort);font-weight:900}
+.faner-indre button[aria-pressed=true]{border-color:var(--strek);background:var(--js-s)}
+.chipvalg{display:flex;flex-wrap:wrap;gap:8px}
+.chipvalg button{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--linje);background:var(--kort);font-weight:800}
+.chipvalg button[aria-pressed=true]{border-color:var(--strek);background:var(--a11y-s)}
+.bryter{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:6px 12px;border-radius:14px;border:2px solid var(--linje);background:var(--kort);font-weight:800;width:100%;text-align:start}
+.bryter .verdi{font-weight:900;padding:4px 10px;border-radius:999px;background:var(--kort2)}

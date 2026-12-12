@@ -1,0 +1,47 @@
+/* Grunnoppsett: nullstilling, typografi, ikoner, sidelayout */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--aksent);outline-offset:2px;border-radius:8px}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:900;text-wrap:balance}
+h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}
+p{margin:0}
+.ic{width:22px;height:22px;flex:none;vertical-align:middle}
+.emo{font-size:1.15em;line-height:1;display:inline-block}
+.ikimg{width:1.6em;height:1.6em;vertical-align:middle;object-fit:contain}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+.laster{padding:40px 20px;text-align:center;color:var(--dempet)}
+.skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.side{padding:16px 14px 24px;display:grid;gap:16px}
+.boks{background:var(--kort);border:2px solid var(--linje);border-radius:var(--r);padding:16px}
+.tittelrad{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.liten{font-size:14px;color:var(--dempet);font-weight:700}
+
+/* topp */
+.topp{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:2px solid var(--linje)}
+.topp .chip{display:flex;align-items:center;gap:5px;font-weight:900;padding:6px 10px;border-radius:999px;background:var(--kort);border:2px solid var(--linje);font-size:15px}
+.topp .fyll{flex:1}
+
+/* faner */
+.faner{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;justify-content:center;background:var(--kort);border-top:2px solid var(--linje);padding-bottom:env(safe-area-inset-bottom)}
+.faner a{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;color:var(--dempet);text-decoration:none;font-size:13px;font-weight:800;min-height:56px}
+.faner a[aria-current=page]{color:var(--ink)}
+.faner a[aria-current=page] .ic{color:var(--html);stroke-width:2.6}
+
+/* modal og toast */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(27,20,36,.55);display:grid;place-items:end center;padding:0}
+.modal-in{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px;border-top:3px solid var(--strek)}
+.modal-hode{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.vis{opacity:1}
+
+/* bevegelse */
+:root.rolig *,:root.rolig *::before{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* Ikoner krymper aldri inn i teksten */
+.stor-emo,.emo,.ikimg,.ic,.huske>span:first-child,.mestring{flex:none}

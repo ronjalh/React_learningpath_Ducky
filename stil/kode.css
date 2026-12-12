@@ -1,0 +1,20 @@
+/* kodeblokk (VS Code Dark+ / Light+) */
+.kode{background:var(--kode-bg);color:var(--kode-ink);border-radius:14px;border:2px solid light-dark(#D8D0DC,#3A3A3A);font:400 14px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;padding:10px 0;overflow-x:auto;tab-size:2}
+.kode .l{display:flex;white-space:pre;padding:0 12px 0 0;min-height:1.6em}
+.kode .nr{flex:none;width:34px;text-align:right;padding-right:12px;color:var(--kode-nr);user-select:none}
+.kode.demp .l:not(.hl){opacity:.38}
+.kode .l.hl{background:light-dark(#FFF6CC,#2C2C1A)}
+.kode.demp .l.hl{background:none}
+.kode button.l{width:100%;border:0;background:none;text-align:start;font:inherit;color:inherit;cursor:pointer;min-height:2.2em;align-items:center}
+.kode button.l:hover{background:light-dark(#F2F0F6,#2A2A2E)}
+.kode button.l[aria-pressed=true]{background:light-dark(#E7DEFF,#3B3356);outline:2px solid var(--a11y)}
+.kode button.l.rett{background:var(--ok-s)}.kode button.l.gal{background:var(--feil-s)}
+.t-kw{color:light-dark(#0000FF,#569CD6)}.t-ctl{color:light-dark(#AF00DB,#C586C0)}.t-fn{color:light-dark(#795E26,#DCDCAA)}
+.t-str{color:light-dark(#A31515,#CE9178)}.t-tag{color:light-dark(#800000,#569CD6)}.t-comp{color:light-dark(#267F99,#4EC9B0)}
+.t-attr{color:light-dark(#E50000,#9CDCFE)}.t-num{color:light-dark(#098658,#B5CEA8)}.t-com{color:light-dark(#008000,#6A9955);font-style:italic}
+.t-var{color:light-dark(#001080,#9CDCFE)}.t-brk{color:light-dark(#0431FA,#FFD700)}.t-pun{color:light-dark(#000000,#808080)}
+.inkode{font:500 .92em "JetBrains Mono",ui-monospace,monospace;background:var(--kort2);border-radius:6px;padding:1px 5px}
+
+/* Lange kodelinjer: bla sideveis. Skygge i høyre kant viser at det er mer å se. */
+.kode .l{width:max-content;min-width:100%}
+.kode{background:linear-gradient(to left,var(--kode-bg) 45%,transparent) 100% 0/36px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.4),transparent) 100% 0/16px 100% no-repeat scroll,var(--kode-bg);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}

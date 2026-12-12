@@ -1,0 +1,271 @@
+{
+  "_info": "Kister, XP, stempler og badges (dagsmålene ligger i dagsmal.json). Endre tall og tekster her uten å røre motoren.",
+  "xp": {
+    "riktig": 10,
+    "nyttKort": 1.5,
+    "repetisjonForfalt": 1.5,
+    "alleredeMestret": 0.5,
+    "fullfortOkt": 20
+  },
+  "kister": {
+    "liten": {
+      "navn": "Liten kiste",
+      "lukket": "assets/kister/kiste-liten-lukket.svg",
+      "apen": "assets/kister/kiste-liten-apen.svg",
+      "brodsmuler": [
+        5,
+        12
+      ],
+      "xp": 0
+    },
+    "mellom": {
+      "navn": "Mellomkiste",
+      "lukket": "assets/kister/kiste-mellom-lukket.svg",
+      "apen": "assets/kister/kiste-mellom-apen.svg",
+      "brodsmuler": [
+        10,
+        20
+      ],
+      "xp": 10
+    },
+    "stor": {
+      "navn": "Stor kiste",
+      "lukket": "assets/kister/kiste-stor-lukket.svg",
+      "apen": "assets/kister/kiste-stor-apen.svg",
+      "brodsmuler": [
+        20,
+        35
+      ],
+      "xp": 20
+    },
+    "event": {
+      "navn": "Julekiste",
+      "lukket": "assets/kister/kiste-event-lukket.svg",
+      "apen": "assets/kister/kiste-event-apen.svg",
+      "brodsmuler": [
+        25,
+        40
+      ],
+      "xp": 20
+    }
+  },
+  "streak": {
+    "_info": "En dag teller når minst én økt er fullført. Ingen straff: en streak-pute fra butikken redder en glemt dag.",
+    "teller": "okter"
+  },
+  "stempelrammer": {
+    "milepael": "assets/stempler/stempel-ramme-milepael.svg",
+    "tema": "assets/stempler/stempel-ramme-tema.svg",
+    "event": "assets/stempler/stempel-ramme-event.svg"
+  },
+  "stempler": [
+    {
+      "id": "forste-okt",
+      "ramme": "milepael",
+      "ikon": "stempel-forste",
+      "tittel": "Første økt!",
+      "nar": {
+        "type": "okter",
+        "mal": 1
+      }
+    },
+    {
+      "id": "forste-kiste",
+      "ramme": "milepael",
+      "ikon": "stempel-kiste",
+      "tittel": "Første kiste!",
+      "nar": {
+        "type": "kister",
+        "mal": 1
+      }
+    },
+    {
+      "id": "forste-rep",
+      "ramme": "milepael",
+      "ikon": "stempel-rep",
+      "tittel": "Første rep.",
+      "nar": {
+        "type": "repOkter",
+        "mal": 1
+      }
+    },
+    {
+      "id": "forste-forklar",
+      "ramme": "milepael",
+      "ikon": "stempel-ducky",
+      "tittel": "Gummiand!",
+      "nar": {
+        "type": "forklar",
+        "mal": 1
+      }
+    },
+    {
+      "id": "tema-props",
+      "ramme": "tema",
+      "ikon": "stempel-tema",
+      "tittel": "Props fullført",
+      "nar": {
+        "type": "temaFullfort",
+        "tema": "props"
+      }
+    },
+    {
+      "id": "tema-js-grunnmur",
+      "ramme": "tema",
+      "ikon": "stempel-js-grunnmur",
+      "tittel": "Variabler og funksjoner fullført",
+      "nar": {
+        "type": "temaFullfort",
+        "tema": "js-grunnmur"
+      }
+    },
+    {
+      "id": "tema-js-lister",
+      "ramme": "tema",
+      "ikon": "stempel-js-lister",
+      "tittel": "Arrays og objekter fullført",
+      "nar": {
+        "type": "temaFullfort",
+        "tema": "js-lister"
+      }
+    },
+    {
+      "id": "tema-js-dom",
+      "ramme": "tema",
+      "ikon": "stempel-js-dom",
+      "tittel": "DOM og events fullført",
+      "nar": {
+        "type": "temaFullfort",
+        "tema": "js-dom"
+      }
+    },
+    {
+      "id": "tema-html-css",
+      "ramme": "tema",
+      "ikon": "stempel-html-css",
+      "tittel": "Semantisk HTML og flexbox fullført",
+      "nar": {
+        "type": "temaFullfort",
+        "tema": "html-css"
+      }
+    }
+  ],
+  "badgeNivaer": [
+    {
+      "id": "tre",
+      "navn": "Tre",
+      "ramme": "assets/badges/badge-ramme-0-tre.svg"
+    },
+    {
+      "id": "bronse",
+      "navn": "Bronse",
+      "ramme": "assets/badges/badge-ramme-1-bronse.svg"
+    },
+    {
+      "id": "solv",
+      "navn": "Sølv",
+      "ramme": "assets/badges/badge-ramme-2-solv.svg"
+    },
+    {
+      "id": "gull",
+      "navn": "Gull",
+      "ramme": "assets/badges/badge-ramme-3-gull.svg"
+    },
+    {
+      "id": "diamant",
+      "navn": "Diamant",
+      "ramme": "assets/badges/badge-ramme-4-diamant.svg"
+    },
+    {
+      "id": "krone",
+      "navn": "Krone",
+      "ramme": "assets/badges/badge-ramme-5-krone.svg"
+    }
+  ],
+  "badges": [
+    {
+      "id": "streak",
+      "ikon": "badge-streak",
+      "tekst": "Dager med økt på rad",
+      "teller": "lengsteStreak",
+      "grenser": [
+        1,
+        3,
+        7,
+        14,
+        30,
+        100
+      ]
+    },
+    {
+      "id": "komponent",
+      "ikon": "badge-komponent",
+      "tekst": "Fullførte økter",
+      "teller": "okter",
+      "grenser": [
+        1,
+        5,
+        15,
+        40,
+        100,
+        250
+      ]
+    },
+    {
+      "id": "bug",
+      "ikon": "badge-bug",
+      "tekst": "Bugs funnet",
+      "teller": "bugs",
+      "grenser": [
+        1,
+        5,
+        15,
+        40,
+        100,
+        250
+      ]
+    },
+    {
+      "id": "ducky",
+      "ikon": "badge-ducky",
+      "tekst": "Forklart for Ducky",
+      "teller": "forklar",
+      "grenser": [
+        1,
+        3,
+        10,
+        25,
+        60,
+        150
+      ]
+    },
+    {
+      "id": "rep",
+      "ikon": "badge-rep",
+      "tekst": "Repetisjoner riktig",
+      "teller": "repRiktige",
+      "grenser": [
+        3,
+        15,
+        50,
+        150,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "a11y",
+      "ikon": "badge-a11y",
+      "tekst": "A11y-oppgaver riktig (kommer med a11y-temaet)",
+      "teller": "a11y",
+      "grenser": [
+        1,
+        10,
+        30,
+        80,
+        200,
+        500
+      ]
+    }
+  ]
+}

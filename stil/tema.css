@@ -1,0 +1,39 @@
+/*
+VOICE: varm, leken og trygg, som en venn som heier, aldri streng.
+IDEA: en lommebok-dagbok med klistremerker; Ducky-tegningene setter tonen (tykk blekk-strek, myke pastellflater).
+PICTURE: Ducky selv, stor på Hjem, og kister, kuler og stempler som ekte klistremerker.
+COLOUR and TYPE: blekk #3A2442 på rosahvit; React-turkis, JS-gul, HTML-rosa, a11y-lavendel, koral, himmelblå. Nunito + JetBrains Mono.
+LAYOUT: én ting per skjerm, mobil først (maks 560px), fire faner nederst, fokusmodus for økter.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#FFF7FB,#1B1424);
+  --kort:light-dark(#FFFFFF,#2A2038);
+  --kort2:light-dark(#FBEFF6,#342845);
+  --ink:light-dark(#3A2442,#F7EEFA);
+  --dempet:light-dark(#76607F,#BFAECB);
+  --strek:light-dark(#3A2442,#7A6790);
+  --linje:light-dark(#EADCE6,#463858);
+  --react:#2EC4B6; --react-s:light-dark(#C9F3EE,#163F3B);
+  --js:#FFD84D; --js-s:light-dark(#FFF3C4,#3F3717);
+  --html:#FF5FA2; --html-s:light-dark(#FFD6E7,#4A1F33);
+  --a11y:#B79CFF; --a11y-s:light-dark(#E9E0FF,#30264D);
+  --ren:#FF8A70; --ren-s:light-dark(#FFE0D6,#4A2A22);
+  --aksent:#6EC6FF; --aksent-s:light-dark(#D8F0FF,#1B3346);
+  --ok:light-dark(#137A43,#5BE38F); --ok-s:light-dark(#DDF7E7,#173A27);
+  --feil:light-dark(#C0243F,#FF7D8F); --feil-s:light-dark(#FFE1E6,#45202A);
+  --kode-bg:light-dark(#FFFFFF,#1E1E1E); --kode-ink:light-dark(#000000,#D4D4D4); --kode-nr:light-dark(#237893,#858585);
+  /* Store flater (store knapper, steiner, luker): sterke farger i lys modus, dempet i mørk.
+     De sterke fargene over brukes fortsatt til små detaljer og ikoner. */
+  --html-flate:light-dark(#FF5FA2,#A8436F); --html-flate-ink:light-dark(#2A1530,#FFF5FA);
+  --react-flate:light-dark(#2EC4B6,#1A736B); --react-flate-ink:light-dark(#0F2F2C,#FFFFFF);
+  --js-flate:light-dark(#FFD84D,#A08526); --js-flate-ink:light-dark(#3A2A00,#1B1424);
+  --ok-flate:light-dark(#137A43,#2A7D4F); --ok-flate-ink:#FFFFFF;
+  --feil-flate:light-dark(#C0243F,#B24A5A); --feil-flate-ink:#FFFFFF;
+  --aksent-flate:light-dark(#6EC6FF,#3D7FAE); --aksent-flate-ink:light-dark(#3A2442,#FFFFFF);
+  --a11y-flate:light-dark(#B79CFF,#7A66B8); --a11y-flate-ink:light-dark(#3A2442,#FFFFFF);
+  --skygge:0 3px 0 var(--strek);
+  --r:18px;
+}
+:root.lys{color-scheme:light}:root.mork{color-scheme:dark}
+:root[data-theme=light]:not(.mork){color-scheme:light}:root[data-theme=dark]:not(.lys){color-scheme:dark}

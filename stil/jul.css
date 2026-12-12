@@ -1,0 +1,14 @@
+/* jul */
+.tre-vis{display:grid;justify-items:center;gap:6px;text-align:center}
+.tre-vis img{width:min(260px,70vw);height:auto}
+.kuler{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.kuler img{width:30px;height:30px}
+.kalender{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.luke{aspect-ratio:1;border-radius:16px;border:2.5px solid var(--strek);display:grid;place-items:center;font-weight:900;font-size:22px;position:relative;color:#3A2442;box-shadow:0 3px 0 var(--strek)}
+.luke.lukket{background:var(--html-s);color:var(--ink)}
+.luke.idag{background:var(--aksent-flate);color:var(--aksent-flate-ink);animation:puls 2s ease-in-out infinite}
+.luke.taigjen{background:var(--js-s);color:var(--ink);border-style:dashed}
+.luke.kommer{background:var(--kort2);border-color:var(--linje);box-shadow:none;color:var(--dempet)}
+.luke.apen{background:#FFF4DC;padding:6px}
+.luke.apen img{width:70%;height:70%}
+.luke small{position:absolute;bottom:3px;font-size:11px;font-weight:900}

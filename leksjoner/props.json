@@ -1,0 +1,735 @@
+{
+  "id": "props",
+  "navn": "Props",
+  "farge": "react",
+  "ikon": "📦",
+  "kort": [
+    {
+      "id": "props-k1",
+      "tittel": "Props er en bestilling",
+      "ikon": "☕",
+      "metafor": "Du bestiller «kakao med krem» på kafeen. Baristaen lager drikken ut fra bestillingen din. Bestillingen er props, baristaen er komponenten.",
+      "kode": "function Hilsen(props) {\n  return <h1>Hei, {props.navn}!</h1>;\n}\n\nfunction App() {\n  return <Hilsen navn=\"Mia\" />;\n}",
+      "hl": [
+        1,
+        2,
+        6
+      ],
+      "regel": "Forelderen sender props som attributter i JSX. Barnet får alle samlet i ett objekt: props.",
+      "huskeregel": "Props går nedover, som regn: fra forelder til barn."
+    },
+    {
+      "id": "props-k2",
+      "tittel": "Pakk ut gaven med en gang",
+      "ikon": "🎁",
+      "metafor": "I stedet for å si «esken sin navn» hver gang, åpner du esken med en gang og tar ut navn.",
+      "kode": "function Hilsen({ navn }) {\n  return <h1>Hei, {navn}!</h1>;\n}",
+      "hl": [
+        1
+      ],
+      "regel": "Med { navn } i parameteren (destrukturering) henter du ut propen direkte. Da skriver du navn i stedet for props.navn.",
+      "huskeregel": "{ } i parameteren = pakk ut med en gang."
+    },
+    {
+      "id": "props-k3",
+      "tittel": "Fnutter for tekst, krøll for resten",
+      "ikon": "🔤",
+      "metafor": "Tekst er som en lapp du skriver for hånd. Alt annet (tall, sant/usant, lister) er JavaScript, og JavaScript bor i krøllparenteser.",
+      "kode": "<Kort\n  tittel=\"Kakao\"\n  antall={3}\n  ferdig={true}\n  farger={[\"rosa\", \"gul\"]}\n/>",
+      "hl": [
+        3,
+        4,
+        5
+      ],
+      "regel": "Tekst skrives i fnutter: tittel=\"Kakao\". Tall, true/false, lister, objekter, variabler og funksjoner skrives i krøllparenteser: antall={3}.",
+      "huskeregel": "\"3\" er tekst. {3} er et tall."
+    },
+    {
+      "id": "props-k4",
+      "tittel": "Standardverdier",
+      "ikon": "🧁",
+      "metafor": "Sier du ikke hvilken muffins du vil ha, får du husets favoritt.",
+      "kode": "function Knapp({ tekst = \"Klikk meg\" }) {\n  return <button>{tekst}</button>;\n}\n\n<Knapp />               // Klikk meg\n<Knapp tekst=\"Lagre\" /> // Lagre",
+      "hl": [
+        1
+      ],
+      "regel": "Skriv = verdi etter propen i parameteren. Den brukes bare når forelderen ikke sender noe.",
+      "huskeregel": "Ingen bestilling? Husets favoritt."
+    },
+    {
+      "id": "props-k5",
+      "tittel": "Props er skrivebeskyttet",
+      "ikon": "✉️",
+      "metafor": "Props er som et brev du har fått. Du kan lese det og bruke det, men du skriver ikke om det avsenderen skrev.",
+      "kode": "function Hilsen({ navn }) {\n  // props.navn = \"Ola\";  ✗ ikke lov\n  const stort = navn.toUpperCase(); // ✓ ny variabel\n  return <h1>Hei, {stort}!</h1>;\n}",
+      "hl": [
+        2,
+        3
+      ],
+      "regel": "Et barn skal aldri endre propsene sine (de er read-only). Trenger du en endret versjon, lager du en ny variabel.",
+      "huskeregel": "Les props, aldri endre dem."
+    },
+    {
+      "id": "props-k6",
+      "tittel": "children: det som står mellom taggene",
+      "ikon": "🧺",
+      "metafor": "En kurv bryr seg ikke om hva du legger i den. Den bare holder det. children er det du legger i kurven.",
+      "kode": "function Boks({ children }) {\n  return <div className=\"boks\">{children}</div>;\n}\n\nfunction App() {\n  return <Boks><p>Hei!</p></Boks>;\n}",
+      "hl": [
+        1,
+        2,
+        6
+      ],
+      "regel": "Alt du skriver mellom <Boks> og </Boks> kommer inn som propen children.",
+      "huskeregel": "children = innholdet mellom start- og slutt-taggen."
+    },
+    {
+      "id": "props-k7",
+      "tittel": "Funksjoner som props",
+      "ikon": "🔔",
+      "metafor": "Du gir servitøren en ringeklokke: «ring når maten er klar». Du gir bort klokka, du ringer ikke selv med en gang.",
+      "kode": "function Knapp({ onKlikk }) {\n  return <button onClick={onKlikk}>Lagre</button>;\n}\n\nfunction App() {\n  function lagre() { console.log(\"Lagret!\"); }\n  return <Knapp onKlikk={lagre} />;\n}",
+      "hl": [
+        2,
+        7
+      ],
+      "regel": "Du kan sende en funksjon som prop. Barnet kaller den når noe skjer, for eksempel et klikk. Skriv onKlikk={lagre}, uten ().",
+      "huskeregel": "Send funksjonen, ikke kallet."
+    }
+  ],
+  "leksjoner": [
+    {
+      "id": "props-t1",
+      "tittel": "Teori: Hva er props?",
+      "type": "teori",
+      "kort": [
+        "props-k1",
+        "props-k2"
+      ]
+    },
+    {
+      "id": "props-l1",
+      "tittel": "Send din første prop",
+      "type": "leksjon",
+      "kort": [
+        "props-k1",
+        "props-k2"
+      ],
+      "oppgaver": [
+        "props-01",
+        "props-02",
+        "props-03",
+        "props-04",
+        "props-05",
+        "props-06",
+        "props-07",
+        "props-08",
+        "props-09"
+      ],
+      "vscode": "Lag en fil Hilsen.jsx med en komponent Hilsen som tar imot navn. Bruk den to ganger i App.jsx: med ditt navn og med en venns navn.",
+      "hoydepunkt": "sende data fra forelder til barn med props, og pakke dem ut med destrukturering"
+    },
+    {
+      "id": "props-t2",
+      "tittel": "Teori: Typer og standardverdier",
+      "type": "teori",
+      "kort": [
+        "props-k3",
+        "props-k4"
+      ]
+    },
+    {
+      "id": "props-l2",
+      "tittel": "Tekst, tall og standardverdier",
+      "type": "leksjon",
+      "kort": [
+        "props-k3",
+        "props-k4"
+      ],
+      "oppgaver": [
+        "props-10",
+        "props-11",
+        "props-12",
+        "props-13",
+        "props-14",
+        "props-15",
+        "props-16",
+        "props-17",
+        "props-18",
+        "props-34",
+        "props-35"
+      ],
+      "vscode": "Lag en Kort-komponent med tittel (tekst), antall (tall) og ferdig (true/false). Vis «✓ Ferdig» når ferdig er true, og gi ferdig standardverdien false.",
+      "hoydepunkt": "forskjellen på tekst i fnutter og JavaScript i krøllparenteser, og standardverdier for props"
+    },
+    {
+      "id": "props-kiste1",
+      "tittel": "Kiste",
+      "type": "kiste",
+      "kiste": "mellom"
+    },
+    {
+      "id": "props-t3",
+      "tittel": "Teori: Skrivebeskyttet, children og funksjoner",
+      "type": "teori",
+      "kort": [
+        "props-k5",
+        "props-k6",
+        "props-k7"
+      ]
+    },
+    {
+      "id": "props-l3",
+      "tittel": "Les, ikke endre, og children",
+      "type": "leksjon",
+      "kort": [
+        "props-k5",
+        "props-k6"
+      ],
+      "oppgaver": [
+        "props-19",
+        "props-20",
+        "props-21",
+        "props-22",
+        "props-23",
+        "props-24",
+        "props-25",
+        "props-26"
+      ],
+      "vscode": "Lag en Boks-komponent som viser children inni en ramme med litt padding. Legg en overskrift i én boks og et bilde med alt-tekst i en annen.",
+      "hoydepunkt": "at props er skrivebeskyttet, og hvordan children lar en komponent pakke inn annet innhold"
+    },
+    {
+      "id": "props-l4",
+      "tittel": "Funksjoner som props",
+      "type": "leksjon",
+      "kort": [
+        "props-k7"
+      ],
+      "oppgaver": [
+        "props-27",
+        "props-28",
+        "props-29",
+        "props-30",
+        "props-31",
+        "props-32",
+        "props-33"
+      ],
+      "vscode": "Lag en Knapp som tar imot tekst og onKlikk. Send inn en funksjon fra App som skriver «Kvakk!» i konsollen. Sjekk at ingenting skrives før du klikker.",
+      "hoydepunkt": "å sende funksjoner som props, så barnet kan si fra til forelderen"
+    },
+    {
+      "id": "props-kiste2",
+      "tittel": "Kiste",
+      "type": "kiste",
+      "kiste": "stor"
+    },
+    {
+      "id": "props-prove",
+      "tittel": "Temaprøve: Props",
+      "type": "temaprove",
+      "kort": [],
+      "antall": 10,
+      "oppgaver": "alle",
+      "vscode": "Bygg en liten profilside: Profil (navn, alder, standardverdi for bio), en Boks med children rundt, og en Knapp med onKlikk som skriver «Hei!» i konsollen.",
+      "hoydepunkt": "hele props-temaet: sende, pakke ut, typer, standardverdier, children og funksjoner"
+    }
+  ],
+  "oppgaver": [
+    {
+      "id": "props-01",
+      "type": "flervalg",
+      "kort": "props-k1",
+      "sporsmal": "Hva er props i React?",
+      "valg": [
+        "Data som en forelder sender inn til en barnekomponent",
+        "En egen HTML-tagg for bilder",
+        "Variabler som bare finnes i CSS",
+        "En måte å lagre data i nettleseren på"
+      ],
+      "riktig": 0,
+      "forklaring": "Props (properties) er data som sendes fra en forelderkomponent inn til et barn, som attributter i JSX.",
+      "hint": "Tenk på kafé-bestillingen."
+    },
+    {
+      "id": "props-02",
+      "type": "forutsi",
+      "kort": "props-k1",
+      "sporsmal": "Hva vises på skjermen?",
+      "kode": "function Hilsen(props) {\n  return <h1>Hei, {props.navn}!</h1>;\n}\n\nfunction App() {\n  return <Hilsen navn=\"Mia\" />;\n}",
+      "valg": [
+        "Hei, Mia!",
+        "Hei, {props.navn}!",
+        "Hei, navn!",
+        "Hei, !"
+      ],
+      "riktig": 0,
+      "forklaring": "App sender navn=\"Mia\". Inni Hilsen er props.navn derfor \"Mia\", og {props.navn} setter verdien inn i teksten."
+    },
+    {
+      "id": "props-03",
+      "type": "fyll-inn",
+      "kort": "props-k1",
+      "sporsmal": "Fyll inn så Hilsen viser navnet den får.",
+      "kode": "function Hilsen(props) {\n  return <h1>Hei, {___.navn}!</h1>;\n}",
+      "svar": [
+        "props"
+      ],
+      "bank": [
+        "props",
+        "this",
+        "navn",
+        "Hilsen"
+      ],
+      "forklaring": "Alle propsene ligger i objektet props, så navnet hentes med props.navn."
+    },
+    {
+      "id": "props-04",
+      "type": "finn-feilen",
+      "kort": "props-k1",
+      "sporsmal": "Komponenten krasjer. Trykk på linjen med feilen.",
+      "kode": "function Hilsen(props) {\n  return <h1>Hei, {navn}!</h1>;\n}",
+      "feilLinje": 2,
+      "forklaring": "Variabelen navn finnes ikke her. Skriv {props.navn}, eller pakk ut med function Hilsen({ navn })."
+    },
+    {
+      "id": "props-05",
+      "type": "flervalg",
+      "kort": "props-k2",
+      "kodevalg": true,
+      "sporsmal": "Hvilken første linje pakker ut propen navn direkte?",
+      "valg": [
+        "function Hilsen({ navn }) {",
+        "function Hilsen(navn) {",
+        "function Hilsen([navn]) {",
+        "function Hilsen(props.navn) {"
+      ],
+      "riktig": 0,
+      "forklaring": "Krøllparenteser i parameteren pakker ut feltet navn fra props-objektet. Uten { } ville navn vært hele props-objektet."
+    },
+    {
+      "id": "props-06",
+      "type": "dra-slipp",
+      "kort": "props-k2",
+      "sporsmal": "Bygg en Hilsen som pakker ut navn og viser «Hei, …!». Én bit er en felle.",
+      "biter": [
+        "function Hilsen({ navn }) {",
+        "return <h1>Hei, {navn}!</h1>;",
+        "}"
+      ],
+      "ekstra": [
+        "return <h1>Hei, navn!</h1>;"
+      ],
+      "forklaring": "Uten krøllparenteser blir navn bare vanlig tekst. {navn} setter inn verdien."
+    },
+    {
+      "id": "props-07",
+      "type": "forutsi",
+      "kort": "props-k2",
+      "sporsmal": "Hva vises på skjermen?",
+      "kode": "function Kort({ tittel, tekst }) {\n  return (\n    <div>\n      <h2>{tittel}</h2>\n      <p>{tekst}</p>\n    </div>\n  );\n}\n\nfunction App() {\n  return <Kort tittel=\"Kakao\" tekst=\"Med krem\" />;\n}",
+      "valg": [
+        "Kakao\nMed krem",
+        "Med krem\nKakao",
+        "tittel\ntekst",
+        "{tittel}\n{tekst}"
+      ],
+      "riktig": 0,
+      "forklaring": "Rekkefølgen på skjermen følger JSX-en i Kort: først h2 med tittel, så p med tekst."
+    },
+    {
+      "id": "props-08",
+      "type": "forklar-ducky",
+      "kort": "props-k1",
+      "sporsmal": "Forklar for Ducky: hva er props, og hvilken vei går de?",
+      "punkter": [
+        "Props er data som sendes inn i en komponent",
+        "De går fra forelder til barn (nedover)",
+        "Barnet får dem samlet i ett objekt, props",
+        "De skrives som attributter i JSX, som navn=\"Mia\""
+      ],
+      "modellsvar": "Props er data en forelderkomponent sender til et barn, skrevet som attributter i JSX. Barnet får alt samlet i objektet props, for eksempel props.navn. Props går bare nedover."
+    },
+    {
+      "id": "props-09",
+      "type": "fyll-inn",
+      "kort": "props-k2",
+      "sporsmal": "Fyll inn de to hullene så Profil viser «Mia er 25 år».",
+      "kode": "function Profil({ ___, alder }) {\n  return <p>{navn} er {___} år</p>;\n}",
+      "svar": [
+        "navn",
+        "alder"
+      ],
+      "bank": [
+        "navn",
+        "alder",
+        "props",
+        "{alder}"
+      ],
+      "forklaring": "Pakk ut navn i parameteren. Inni krøllparentesene i JSX skriver du bare variabelnavnet: {alder}."
+    },
+    {
+      "id": "props-10",
+      "type": "flervalg",
+      "kort": "props-k3",
+      "kodevalg": true,
+      "sporsmal": "Hvordan sender du tallet 3 som prop?",
+      "valg": [
+        "antall={3}",
+        "antall=\"3\"",
+        "antall=(3)",
+        "antall=[3]"
+      ],
+      "riktig": 0,
+      "forklaring": "Tall er JavaScript og skal i krøllparenteser. antall=\"3\" sender teksten \"3\", ikke tallet 3."
+    },
+    {
+      "id": "props-11",
+      "type": "finn-feilen",
+      "kort": "props-k3",
+      "sporsmal": "Oppgaven skal vises som «ikke ferdig», men vises alltid som ferdig. Trykk på linjen med feilen.",
+      "kode": "function App() {\n  return (\n    <Oppgave\n      tittel=\"Vaske\"\n      ferdig=\"false\"\n    />\n  );\n}",
+      "feilLinje": 5,
+      "forklaring": "\"false\" i fnutter er tekst, og all tekst som ikke er tom regnes som sann i JavaScript. Skriv ferdig={false}.",
+      "hint": "Hva er forskjellen på \"false\" og false?"
+    },
+    {
+      "id": "props-12",
+      "type": "forutsi",
+      "kort": "props-k3",
+      "sporsmal": "Hva vises på skjermen?",
+      "kode": "function Teller({ antall }) {\n  return <p>{antall + 1}</p>;\n}\n\nfunction App() {\n  return <Teller antall=\"4\" />;\n}",
+      "valg": [
+        "41",
+        "5",
+        "4",
+        "antall + 1"
+      ],
+      "riktig": 0,
+      "forklaring": "\"4\" er tekst. Tekst + 1 setter dem sammen til \"41\". Med antall={4} hadde svaret blitt 5."
+    },
+    {
+      "id": "props-13",
+      "type": "dra-slipp",
+      "kort": "props-k3",
+      "sporsmal": "Bygg en Kort med teksten Te og tallet 2. Først tittel, så antall. To biter er feller.",
+      "biter": [
+        "<Kort",
+        "tittel=\"Te\"",
+        "antall={2}",
+        "/>"
+      ],
+      "ekstra": [
+        "tittel={Te}",
+        "antall=\"2\""
+      ],
+      "forklaring": "Tekst i fnutter: tittel=\"Te\". Tall i krøll: antall={2}. {Te} ville lett etter en variabel som heter Te."
+    },
+    {
+      "id": "props-14",
+      "type": "forutsi",
+      "kort": "props-k4",
+      "sporsmal": "Hva står det på knappen?",
+      "kode": "function Knapp({ tekst = \"Klikk meg\" }) {\n  return <button>{tekst}</button>;\n}\n\nfunction App() {\n  return <Knapp />;\n}",
+      "valg": [
+        "Klikk meg",
+        "(ingenting, knappen er tom)",
+        "undefined",
+        "tekst"
+      ],
+      "riktig": 0,
+      "forklaring": "App sender ingen tekst, så standardverdien \"Klikk meg\" brukes."
+    },
+    {
+      "id": "props-15",
+      "type": "fyll-inn",
+      "kort": "props-k4",
+      "sporsmal": "Gi farge standardverdien \"rosa\".",
+      "kode": "function Merke({ farge ___ \"rosa\" }) {\n  return <span className={farge}>Ny!</span>;\n}",
+      "svar": [
+        "="
+      ],
+      "bank": [
+        "=",
+        ":",
+        "==",
+        "=>"
+      ],
+      "forklaring": "Standardverdier skrives med ett likhetstegn: { farge = \"rosa\" }."
+    },
+    {
+      "id": "props-16",
+      "type": "flervalg",
+      "kort": "props-k4",
+      "sporsmal": "Knapp har tekst = \"Klikk meg\" som standard. Hva står på <Knapp tekst=\"Lagre\" />?",
+      "valg": [
+        "Lagre",
+        "Klikk meg",
+        "Klikk meg Lagre",
+        "Ingenting"
+      ],
+      "riktig": 0,
+      "forklaring": "Standardverdien brukes bare når propen mangler. Her sendes \"Lagre\", så den vinner."
+    },
+    {
+      "id": "props-17",
+      "type": "forklar-ducky",
+      "kort": "props-k3",
+      "sporsmal": "Forklar for Ducky: når bruker du fnutter, og når bruker du krøllparenteser for props?",
+      "punkter": [
+        "Fnutter \"...\" brukes for vanlig tekst",
+        "Krøllparenteser { } brukes for JavaScript: tall, true/false, lister, objekter, variabler og funksjoner",
+        "\"3\" i fnutter blir tekst, {3} blir et tall"
+      ],
+      "modellsvar": "Tekst skriver jeg i fnutter, som tittel=\"Kakao\". Alt annet er JavaScript og skal i krøllparenteser, som antall={3} eller ferdig={true}. Skriver jeg \"3\", får barnet tekst og ikke et tall."
+    },
+    {
+      "id": "props-18",
+      "type": "flervalg",
+      "kort": "props-k3",
+      "kodevalg": true,
+      "sporsmal": "Hvilken linje sender en liste med to farger?",
+      "valg": [
+        "farger={[\"rosa\", \"gul\"]}",
+        "farger=\"rosa, gul\"",
+        "farger=[\"rosa\", \"gul\"]",
+        "farger={rosa, gul}"
+      ],
+      "riktig": 0,
+      "forklaring": "En liste er JavaScript, så den skal i krøllparenteser: { [ ... ] }. \"rosa, gul\" er bare én tekst."
+    },
+    {
+      "id": "props-34",
+      "type": "finn-feilen",
+      "kort": "props-k2",
+      "sporsmal": "Det står «Mia er  år». Trykk på linjen med feilen.",
+      "kode": "function Profil({ navn, alder }) {\n  return <p>{navn} er {alder} år</p>;\n}\n\nfunction App() {\n  return <Profil navn=\"Mia\" alde={25} />;\n}",
+      "feilLinje": 6,
+      "forklaring": "Skrivefeil: alde i stedet for alder. Profil får derfor ingen alder, og den blir undefined, som vises som ingenting."
+    },
+    {
+      "id": "props-35",
+      "type": "flervalg",
+      "kort": "props-k3",
+      "a11y": true,
+      "sporsmal": "Hvorfor sender vi etikett som prop her?",
+      "kode": "function IkonKnapp({ ikon, etikett }) {\n  return <button aria-label={etikett}>{ikon}</button>;\n}\n\n<IkonKnapp ikon=\"🗑️\" etikett=\"Slett oppgave\" />",
+      "valg": [
+        "Så skjermlesere får vite hva knappen gjør, siden den bare viser et ikon",
+        "For å endre fargen på ikonet",
+        "Fordi button krever en prop som heter etikett",
+        "For å gjøre knappen større"
+      ],
+      "riktig": 0,
+      "forklaring": "En knapp med bare et ikon har ingen tekst for skjermlesere. aria-label gir den et navn, og som prop kan hver knapp få sitt eget."
+    },
+    {
+      "id": "props-19",
+      "type": "flervalg",
+      "kort": "props-k5",
+      "sporsmal": "Hva skjer hvis et barn prøver props.navn = \"Ola\"?",
+      "valg": [
+        "Det er ikke lov: props er skrivebeskyttet, og React kan gi en feil",
+        "Navnet endres også hos forelderen",
+        "Komponenten tegnes på nytt med Ola",
+        "Ingenting, det er helt vanlig"
+      ],
+      "riktig": 0,
+      "forklaring": "Props eies av forelderen. Barnet skal bare lese dem. I utviklingsmodus fryser React props-objektet, så forsøket gir en feil."
+    },
+    {
+      "id": "props-20",
+      "type": "finn-feilen",
+      "kort": "props-k5",
+      "sporsmal": "Denne bryter en regel for props. Trykk på linjen.",
+      "kode": "function Hilsen(props) {\n  props.navn = props.navn.toUpperCase();\n  return <h1>Hei, {props.navn}!</h1>;\n}",
+      "feilLinje": 2,
+      "forklaring": "Linje 2 endrer en prop. Lag heller en ny variabel: const stort = props.navn.toUpperCase();"
+    },
+    {
+      "id": "props-21",
+      "type": "dra-slipp",
+      "kort": "props-k5",
+      "sporsmal": "Bygg en Hilsen som viser navnet med store bokstaver uten å endre props. Én bit er en felle.",
+      "biter": [
+        "function Hilsen({ navn }) {",
+        "const stort = navn.toUpperCase();",
+        "return <h1>Hei, {stort}!</h1>;",
+        "}"
+      ],
+      "ekstra": [
+        "props.navn = \"OLA\";"
+      ],
+      "forklaring": "Vi lager en ny variabel, stort, og lar props være i fred."
+    },
+    {
+      "id": "props-22",
+      "type": "flervalg",
+      "kort": "props-k6",
+      "sporsmal": "Hva er children?",
+      "valg": [
+        "Innholdet som står mellom start- og slutt-taggen til en komponent",
+        "En liste over alle komponentene i appen",
+        "En egen hook for å lage barn",
+        "Props som starter med liten bokstav"
+      ],
+      "riktig": 0,
+      "forklaring": "Alt mellom <Boks> og </Boks> kommer inn i Boks som propen children."
+    },
+    {
+      "id": "props-23",
+      "type": "forutsi",
+      "kort": "props-k6",
+      "sporsmal": "Hva vises på skjermen?",
+      "kode": "function Boks({ children }) {\n  return <div className=\"boks\">{children}</div>;\n}\n\nfunction App() {\n  return <Boks><b>Kvakk!</b></Boks>;\n}",
+      "valg": [
+        "En boks med Kvakk! i fet skrift",
+        "En tom boks",
+        "Teksten «children»",
+        "Kvakk! uten noen boks rundt"
+      ],
+      "riktig": 0,
+      "forklaring": "<b>Kvakk!</b> er children, og Boks viser children inni div-en med klassen boks."
+    },
+    {
+      "id": "props-24",
+      "type": "fyll-inn",
+      "kort": "props-k6",
+      "sporsmal": "Fyll inn så Kort viser det som står mellom taggene.",
+      "kode": "function Kort({ ___ }) {\n  return <section className=\"kort\">{children}</section>;\n}",
+      "svar": [
+        "children"
+      ],
+      "bank": [
+        "children",
+        "props",
+        "innhold",
+        "barn"
+      ],
+      "forklaring": "Propen heter alltid children. Den må pakkes ut for at {children} skal virke."
+    },
+    {
+      "id": "props-25",
+      "type": "finn-feilen",
+      "kort": "props-k6",
+      "sporsmal": "«Hei!» vises ikke. Trykk på linjen med feilen.",
+      "kode": "function Boks({ children }) {\n  return <div className=\"boks\"></div>;\n}\n\nfunction App() {\n  return <Boks><p>Hei!</p></Boks>;\n}",
+      "feilLinje": 2,
+      "forklaring": "Boks tar imot children, men viser dem aldri. Skriv {children} inni div-en."
+    },
+    {
+      "id": "props-26",
+      "type": "forklar-ducky",
+      "kort": "props-k5",
+      "sporsmal": "Forklar for Ducky: hvorfor kan ikke et barn endre propsene sine?",
+      "punkter": [
+        "Props eies av forelderen",
+        "Barnet skal bare lese dem (read-only)",
+        "Trenger du en endret versjon, lager du en ny variabel",
+        "Data som skal endre seg over tid, hører hjemme i state"
+      ],
+      "modellsvar": "Props kommer fra forelderen, så det er forelderen som eier dem. Barnet skal bare lese. Vil jeg vise en endret versjon, lager jeg en ny variabel. Data som skal forandre seg, legger jeg i state."
+    },
+    {
+      "id": "props-27",
+      "type": "flervalg",
+      "kort": "props-k7",
+      "kodevalg": true,
+      "sporsmal": "Hvordan sender du funksjonen lagre til Knapp?",
+      "valg": [
+        "onKlikk={lagre}",
+        "onKlikk={lagre()}",
+        "onKlikk=\"lagre\"",
+        "onKlikk={() => lagre}"
+      ],
+      "riktig": 0,
+      "forklaring": "{lagre} sender selve funksjonen. {lagre()} kaller den med en gang. Den siste lager en funksjon som bare returnerer lagre uten å kalle den."
+    },
+    {
+      "id": "props-28",
+      "type": "finn-feilen",
+      "kort": "props-k7",
+      "sporsmal": "«Hei!» dukker opp med en gang siden laster, ikke ved klikk. Trykk på linjen.",
+      "kode": "function App() {\n  function siHei() {\n    alert(\"Hei!\");\n  }\n  return <Knapp onKlikk={siHei()} />;\n}",
+      "feilLinje": 5,
+      "forklaring": "siHei() kaller funksjonen mens App tegnes. Skriv onKlikk={siHei} for å sende funksjonen."
+    },
+    {
+      "id": "props-29",
+      "type": "fyll-inn",
+      "kort": "props-k7",
+      "sporsmal": "Fyll inn så knappen kaller funksjonen den får.",
+      "kode": "function Knapp({ onKlikk }) {\n  return <button onClick={___}>Lagre</button>;\n}",
+      "svar": [
+        "onKlikk"
+      ],
+      "bank": [
+        "onKlikk",
+        "onKlikk()",
+        "onClick",
+        "lagre"
+      ],
+      "forklaring": "Knapp har fått funksjonen som onKlikk, og gir den videre til button: onClick={onKlikk}."
+    },
+    {
+      "id": "props-30",
+      "type": "dra-slipp",
+      "kort": "props-k7",
+      "sporsmal": "Bygg Knapp som viser tekst og kaller onKlikk ved klikk. Én bit er en felle.",
+      "biter": [
+        "function Knapp({ onKlikk, tekst }) {",
+        "return (",
+        "<button onClick={onKlikk}>",
+        "{tekst}",
+        "</button>",
+        ");",
+        "}"
+      ],
+      "ekstra": [
+        "<button onClick={onKlikk()}>"
+      ],
+      "forklaring": "onClick={onKlikk} gir knappen funksjonen. Med () ville den blitt kalt med en gang."
+    },
+    {
+      "id": "props-31",
+      "type": "forutsi",
+      "kort": "props-k7",
+      "sporsmal": "Hva skjer når du trykker på knappen?",
+      "kode": "function Knapp({ tekst, onKlikk }) {\n  return <button onClick={onKlikk}>{tekst}</button>;\n}\n\nfunction App() {\n  return (\n    <Knapp\n      tekst=\"Kvakk\"\n      onKlikk={() => console.log(\"Trykket!\")}\n    />\n  );\n}",
+      "valg": [
+        "«Trykket!» skrives i konsollen",
+        "Knappen bytter tekst til «Trykket!»",
+        "«Trykket!» skrives med en gang siden laster",
+        "Ingenting skjer"
+      ],
+      "riktig": 0,
+      "forklaring": "Pilfunksjonen sendes som onKlikk og kjøres først når knappen trykkes. Den skriver til konsollen, ikke til skjermen."
+    },
+    {
+      "id": "props-32",
+      "type": "forklar-ducky",
+      "kort": "props-k7",
+      "sporsmal": "Forklar for Ducky: hvorfor skriver vi onKlikk={lagre} og ikke onKlikk={lagre()}?",
+      "punkter": [
+        "lagre er selve funksjonen, lagre() kaller den",
+        "Med () kjøres funksjonen med en gang komponenten tegnes",
+        "Vi vil gi funksjonen videre, så knappen kan kalle den ved klikk"
+      ],
+      "modellsvar": "lagre er funksjonen, mens lagre() kjører den og gir oss svaret. Skriver jeg lagre(), kjører den med en gang komponenten tegnes. Jeg vil at knappen skal kalle den senere, så jeg sender bare lagre."
+    },
+    {
+      "id": "props-33",
+      "type": "flervalg",
+      "kort": "props-k7",
+      "sporsmal": "Knapp får onKlikk som prop. Hvem bestemmer hva som skjer ved klikk?",
+      "valg": [
+        "Forelderen, som sender inn funksjonen",
+        "Knapp selv",
+        "Nettleseren",
+        "React velger"
+      ],
+      "riktig": 0,
+      "forklaring": "Forelderen lager funksjonen og sender den ned. Knapp vet bare at den skal kalle onKlikk når noen trykker."
+    }
+  ]
+}

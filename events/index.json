@@ -1,0 +1,4 @@
+{
+  "_info": "Liste over sesong-events. Legg til en ny fil i events/ og en linje her.",
+  "events": ["jul.json"]
+}
